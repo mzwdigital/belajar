@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Belajar</title>
+<style>
+:root{--blue:#0b5fa5;--blue2:#084a82;--ink:#17212b;--muted:#5b6b7a;--line:#d7e2ec;--bg:#eef4f9;--green:#178a4c;--yellow:#f5b301;--red:#c0392b;--purple:#6c3fb5}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+body.locked{overflow:hidden}.hidden{display:none!important}
+header{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;padding:16px}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}header .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:0}
+h1{font-size:22px;margin:0}.sub{opacity:.9;font-size:13px;margin-top:3px}
+main{padding:18px 0 34px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(8,74,130,.06)}
+.btn{border:1.5px solid var(--blue);background:var(--blue);color:#fff;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--blue)}.btn.light{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.65);color:#fff}
+.btn:disabled{opacity:.55;cursor:not-allowed}.btn.purple{background:var(--purple);border-color:var(--purple)}
+.profiles,.menu{display:grid;gap:12px}.profiles{grid-template-columns:1fr 1fr}.menu{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:16px}
+.choice{text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:18px;font:inherit;cursor:pointer;color:var(--ink)}
+.choice:hover,.choice.selected{border-color:var(--blue);background:#f2f8fd}.choice b{display:block;font-size:19px;margin-bottom:5px}.choice span{color:var(--muted);font-size:13.5px;line-height:1.45}
+.muted{color:var(--muted);line-height:1.6}.small{font-size:13px}.pill{display:inline-block;border-radius:999px;background:#e8f1f9;color:var(--blue2);padding:3px 9px;font-size:12px;font-weight:700;margin-right:6px}
+.pill.helped{background:#efe8fb;color:var(--purple)}
+.topbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.timer{font-size:20px;font-weight:800;color:var(--blue2)}.timer.warn{color:var(--red)}
+.progress{height:9px;background:#e3edf5;border-radius:99px;overflow:hidden;margin:10px 0 16px}.progress div{height:100%;background:var(--blue);transition:width .2s}
+.qmeta{color:var(--muted);font-size:13px;font-weight:700}.qtext{font-size:18px;line-height:1.65;margin:10px 0 16px;white-space:pre-line}
+table.data{border-collapse:collapse;margin:12px 0;font-size:15px}table.data th,table.data td{border:1px solid var(--line);padding:7px 12px;text-align:left}table.data th{background:#eef5fb}
+.options{display:grid;gap:10px}.option{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;line-height:1.55;cursor:pointer;color:var(--ink)}
+.option:hover{border-color:#9fc3df}.option.selected{border-color:var(--blue);background:#eef6fd}.letter{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#e8f1f9;color:var(--blue2);display:flex;align-items:center;justify-content:center;font-weight:800}
+.option.selected .letter{background:var(--blue);color:#fff}.fig{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.figbox{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:5px;display:flex;align-items:center;justify-content:center}
+.figarrow{font-size:22px;color:var(--muted);font-weight:800}.optfig{min-height:74px}
+.nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.nav .spacer{flex:1}
+.grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.num{width:39px;height:39px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer;position:relative}
+.num.answered{background:#dff3e7;border-color:#8fd0aa}.num.flagged{background:#fff3cf;border-color:var(--yellow)}.num.current{outline:3px solid rgba(11,95,165,.35);border-color:var(--blue)}
+.num .dot{position:absolute;top:-6px;right:-5px;background:var(--purple);color:#fff;border-radius:50%;width:17px;height:17px;font-size:11px;line-height:17px}
+.modal{position:fixed;inset:0;background:rgba(10,25,40,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:80}.modal.show{display:flex}
+.modalcard{background:#fff;border-radius:16px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:22px}.modalcard h2{margin-top:0}
+.helpans{background:#eef8f1;border:1px solid #bfe5cd;border-radius:12px;padding:13px;line-height:1.6}.exp{line-height:1.65;margin-top:12px}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.score{border:1.5px solid var(--line);border-radius:13px;padding:15px}.score b{font-size:28px;display:block}.pass{color:var(--green);font-weight:800}.fail{color:var(--red);font-weight:800}
+.review{border-top:1px solid var(--line);padding:16px 0;line-height:1.6}.review h3{margin:0 0 7px;font-size:16px}.wrong{color:var(--red);font-weight:700}.right{color:var(--green);font-weight:700}
+.history{width:100%;border-collapse:collapse;margin-top:10px}.history th,.history td{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-size:14px}
+.password-gate{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#084a82,#0b5fa5);display:flex;align-items:center;justify-content:center;padding:18px}
+.password-card{background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.25);max-width:420px;width:100%;padding:28px 24px;text-align:center}
+.lockmark{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;background:#e3eef8;color:var(--blue2);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
+.password-card h2{margin:0 0 8px;font-size:24px}.password-card p{color:var(--muted);line-height:1.6;margin:0 0 18px}
+.password-row{display:flex;gap:8px}.password-row input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:9px;padding:12px 13px;font:inherit;font-size:16px}
+.password-error{min-height:22px;color:var(--red);font-size:13.5px;font-weight:600;margin:9px 0 2px}.remember-row{display:flex;gap:8px;justify-content:center;margin:8px 0 14px;color:var(--muted)}
+.password-card .btn{width:100%;padding:13px 18px}footer{color:var(--muted);text-align:center;font-size:12.5px;line-height:1.6;padding:0 14px 28px}
+@media(max-width:560px){.profiles{grid-template-columns:1fr}.qtext{font-size:16.5px}.card{padding:16px}.password-row{flex-direction:column}h1{font-size:19px}}
+</style>
+</head>
+<body class="locked">
+<div class="password-gate" id="passwordGate" role="dialog" aria-modal="true" aria-labelledby="passwordTitle">
+  <form class="password-card" id="passwordForm">
+    <div class="lockmark">🔒</div>
+    <h2 id="passwordTitle">Latihan Belajar</h2>
+    <p>Masukkan password untuk melanjutkan.</p>
+    <div class="password-row">
+      <input id="passwordInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+      <button class="btn ghost" id="btnTogglePassword" type="button">Lihat</button>
+    </div>
+    <div class="password-error" id="passwordError" aria-live="polite"></div>
+    <label class="remember-row"><input id="rememberDevice" type="checkbox" checked> Ingat perangkat ini</label>
+    <button class="btn" id="btnUnlock" type="submit">Masuk</button>
+  </form>
+</div>
+<header><div class="wrap"><div><h1>Latihan Belajar</h1><div class="sub" id="headerSub">Pilih profil</div></div>
+<button class="btn light" id="btnLock" type="button">🔒 Kunci</button></div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer>Progres tersimpan di perangkat ini.</footer>
+<div class="modal" id="helpModal" role="dialog" aria-modal="true"><div class="modalcard">
+<h2>Cara termudah menentukan jawaban</h2><div id="helpSteps"></div><div id="helpAnswer" class="hidden"></div>
+<div class="nav"><button class="btn purple" id="btnHelpReveal" type="button">Lihat jawaban &amp; pembahasan</button><span class="spacer"></span>
+<button class="btn ghost" id="btnHelpTry" type="button">Coba jawab dulu</button><button class="btn ghost" id="btnCloseHelp" type="button">✕</button></div>
+</div></div>
+<div class="modal" id="finishModal" role="dialog" aria-modal="true"><div class="modalcard">
+<h2>Selesaikan sesi?</h2><p class="muted" id="finishInfo"></p>
+<div class="nav"><button class="btn" id="btnFinishYes" type="button">Ya, selesai</button><button class="btn ghost" id="btnFinishNo" type="button">Kembali</button></div>
+</div></div>
+<script id="skd-core">
+"use strict";
+const SKDCore = (() => {
+function mulberry(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeRng(seed){const r=mulberry(seed);return{
+ next:r, int:(a,b)=>a+Math.floor(r()*(b-a+1)), pick:arr=>arr[Math.floor(r()*arr.length)],
+ shuffle:arr=>{const x=arr.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x},
+ sample:(arr,n)=>{const x=arr.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x.slice(0,n)},
+ chance:p=>r()<p
+}}
+const NAMES=["Andi","Budi","Citra","Dewi","Eko","Fitri","Galih","Hana","Irfan","Joko","Kiki","Lestari","Made","Nina","Omar","Putri","Rudi","Sari","Tono","Umi","Vina","Wawan","Yusuf","Zahra","Rina","Dedi","Maya","Fajar","Intan","Bagas"];
+const PLACES=["kantor pelayanan","sekolah","puskesmas","balai desa","perpustakaan","pasar","terminal","kantor kelurahan","rumah ibadah","gedung pertemuan"];
+const fmt=n=>Number.isInteger(n)?String(n):String(Math.round(n*100)/100).replace(".",",");
+function fingerprint(q){return q.section+"|"+q.pattern+"|"+q.prompt+"|"+q.options.map(o=>o.text||o.svg).join("~")}
+function buildQ(rng,section,pattern,topic,prompt,correct,distractors,explanation,tip,extra){
+ const seen=new Set(),opts=[];
+ const add=(text,points,svg)=>{const k=(svg||text||"").trim();if(!k||seen.has(k))return;seen.add(k);opts.push({text:text||"",svg:svg||"",points:points||0})};
+ if(extra&&extra.correctSvg)add("",5,extra.correctSvg);else add(correct,5);
+ (distractors||[]).forEach(d=>{if(typeof d==="object")add(d.text||"",d.points||0,d.svg||"");else add(d,0)});
+ if(opts.length!==5)throw new Error("Opsi tidak lima: "+pattern+" "+opts.length+" "+prompt);
+ const shuffled=rng.shuffle(opts);
+ return Object.assign({id:section+"-"+Math.floor(rng.next()*1e9).toString(36),section,pattern,topic,prompt,options:shuffled,
+  keyIndex:shuffled.findIndex(o=>o.points===5),explanation,tip},extra&&extra.html?{html:extra.html}:{});
+}
+function numericOptions(rng,answer,steps){
+ const vals=new Set([answer]);const cand=[];
+ (steps||[1,2,5,10]).forEach(s=>{cand.push(answer+s,answer-s,answer+s*2,answer-s*2)});
+ cand.push(answer*2,answer/2,answer+3,answer-3,answer+4,answer-4);
+ for(const v of rng.shuffle(cand)){if(vals.size>=5)break;if(Number.isFinite(v)&&v!==answer&&!vals.has(v)&&v>=0)vals.add(v)}
+ let k=2;while(vals.size<5){vals.add(answer+k);k++}
+ return [...vals].filter(v=>v!==answer).slice(0,4).map(v=>fmt(v));
+}
+
+/* ---------- TWK ---------- */
+const SILA=["Ketuhanan Yang Maha Esa","Kemanusiaan yang adil dan beradab","Persatuan Indonesia","Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan","Keadilan sosial bagi seluruh rakyat Indonesia"];
+const SILA_CASES=[
+ ["Seorang pegawai memberi kesempatan rekan yang berbeda agama untuk beribadah sesuai keyakinannya tanpa mengganggu layanan.",0],
+ ["Warga menolak mempermalukan tetangga yang sedang kesulitan dan membantunya dengan cara yang menjaga martabatnya.",1],
+ ["Pemuda dari berbagai daerah bekerja sama membersihkan lingkungan dan mengutamakan kepentingan bersama di atas asal daerah.",2],
+ ["Warga membahas rencana pembangunan melalui musyawarah dan menerima keputusan bersama yang diambil secara bijaksana.",3],
+ ["Bantuan sosial dibagikan berdasarkan kebutuhan nyata agar warga yang paling rentan memperoleh kesempatan yang layak.",4],
+ ["Seseorang tidak memaksakan keyakinannya kepada orang lain dan menghormati cara orang lain beribadah.",0],
+ ["Petugas memperlakukan penyandang disabilitas dengan hormat dan menyediakan akses yang manusiawi.",1],
+ ["Siswa menolak ajakan memecah belah teman berdasarkan suku dan mengajak mereka menjaga kebersamaan.",2],
+ ["Ketua kelompok mendengarkan pendapat minoritas sebelum keputusan diambil melalui perwakilan yang sah.",3],
+ ["Pemerintah daerah memprioritaskan air bersih bagi kampung yang selama ini paling kekurangan.",4],
+ ["Keluarga menghormati anggota yang memilih beribadah dengan khusyuk dan tidak mengganggunya.",0],
+ ["Seseorang menolong korban kecelakaan tanpa menanyakan asal-usulnya terlebih dahulu.",1],
+ ["Pedagang dari latar berbeda sepakat menjaga pasar tetap rukun dan menolak provokasi perpecahan.",2],
+ ["Musyawarah warga memberi ruang bicara yang adil sebelum memilih wakil untuk menyampaikan aspirasi.",3],
+ ["Kesempatan pelatihan dibuka bagi warga miskin dan penyandang disabilitas agar manfaatnya merata.",4]
+];
+function twkSila(rng){
+ const c=rng.pick(SILA_CASES),name=rng.pick(NAMES);
+ if(rng.chance(.55)){
+  return buildQ(rng,"TWK","Pancasila terapan","Empat konsensus kebangsaan",
+   name+" melihat peristiwa berikut: "+c[0]+"\nPerilaku tersebut terutama mencerminkan sila …",
+   "Sila ke-"+(c[1]+1)+": "+SILA[c[1]],
+   SILA.map((s,i)=>i===c[1]?null:"Sila ke-"+(i+1)+": "+s).filter(Boolean),
+   "Inti tindakannya adalah "+SILA[c[1]].toLowerCase()+", sehingga paling tepat dikaitkan dengan sila ke-"+(c[1]+1)+".",
+   "Cari kata kunci tindakannya: ibadah, martabat manusia, persatuan, musyawarah, atau keadilan sosial. Cocokkan dengan inti tiap sila, bukan bunyi lengkapnya saja.");
+ }
+ const pairs=[[0,1],[1,4],[2,3],[3,4],[0,2],[1,2]];const p=rng.pick(pairs);
+ const askFirst=rng.chance(.5),target=askFirst?p[0]:p[1],other=askFirst?p[1]:p[0];
+ const cases=SILA_CASES.filter(x=>x[1]===target),cc=rng.pick(cases);
+ return buildQ(rng,"TWK","Pembeda antar-sila","Empat konsensus kebangsaan",
+  "Perhatikan dua nilai berikut.\n(1) "+SILA[p[0]]+"\n(2) "+SILA[p[1]]+"\nPeristiwa: "+cc[0]+"\nPeristiwa itu menunjukkan nilai nomor …",
+  String(askFirst?1:2),["1 dan 2 sama kuat","Tidak keduanya",String(askFirst?2:1),"Bergantung pada pelakunya"],
+  "Peristiwa tersebut berpusat pada "+SILA[target].toLowerCase()+", bukan pada "+SILA[other].toLowerCase()+".",
+  "Tentukan pusat tindakannya terlebih dahulu, lalu bandingkan inti kedua sila. Jangan terkecoh karena keduanya sama-sama terdengar baik.");
+}
+const INSTITUTIONS=[
+ ["Mahkamah Konstitusi","menguji undang-undang terhadap UUD 1945 dan memutus sengketa kewenangan lembaga negara"],
+ ["Mahkamah Agung","memimpin peradilan umum dan memeriksa kasasi serta peninjauan kembali sesuai ketentuan"],
+ ["DPR","membentuk undang-undang bersama Presiden serta menjalankan fungsi anggaran dan pengawasan"],
+ ["DPD","mengajukan dan ikut membahas rancangan undang-undang tertentu yang berkaitan dengan daerah"],
+ ["BPK","memeriksa pengelolaan dan tanggung jawab keuangan negara"],
+ ["Komisi Yudisial","mengusulkan pengangkatan hakim agung dan menjaga kehormatan serta perilaku hakim"],
+ ["Presiden","memegang kekuasaan pemerintahan menurut UUD 1945"],
+ ["MPR","mengubah dan menetapkan UUD serta melantik Presiden dan Wakil Presiden"]
+];
+function twkLembaga(rng){
+ const item=rng.pick(INSTITUTIONS),others=rng.sample(INSTITUTIONS.filter(x=>x[0]!==item[0]),4);
+ if(rng.chance(.5))return buildQ(rng,"TWK","Lembaga negara terapan","Empat konsensus kebangsaan",
+  "Suatu lembaga negara bertugas "+item[1]+". Lembaga yang dimaksud adalah …",item[0],others.map(x=>x[0]),
+  "Tugas tersebut merupakan kewenangan "+item[0]+".",
+  "Ingat pasangan lembaga dan kata kerjanya: MK menguji undang-undang, MA memimpin peradilan, DPR legislasi-anggaran-pengawasan, DPD kepentingan daerah, BPK keuangan negara.");
+ const wrong=rng.pick(others);
+ return buildQ(rng,"TWK","Pembeda kewenangan lembaga","Empat konsensus kebangsaan",
+  "Manakah pernyataan yang tepat tentang "+item[0]+"?",
+  item[0]+" bertugas "+item[1]+".",
+  others.map(x=>item[0]+" bertugas "+x[1]+"."),
+  "Kewenangan "+item[0]+" adalah "+item[1]+". Pilihan lain adalah kewenangan lembaga berbeda.",
+  "Eliminasi pilihan yang kata kerjanya milik lembaga lain, terutama pasangan MK–MA dan DPR–DPD yang sering dipertukarkan.");
+}
+const INTEGRITY=[
+ ["Seorang ASN diminta atasannya membagikan materi kampanye calon tertentu melalui akun dinas menjelang pemilu.","Menolak menggunakan akun dinas untuk kampanye dan tetap melayani semua warga secara netral","Mengunggah materi itu setelah jam kerja dengan akun dinas","Membagikannya hanya kepada kelompok yang dianggap sependapat","Menunggu apakah calon tersebut kemungkinan menang"],
+ ["Warga menawarkan uang agar berkasnya didahulukan dari antrean resmi.","Menolak pemberian itu dan memproses berkas sesuai urutan serta ketentuan","Menerima uang tetapi tetap memproses sesuai urutan","Meminta warga memberikannya kepada rekan lain","Mendahulukan berkas karena warga tampak sangat membutuhkan"],
+ ["Seorang pegawai mengetahui data layanan yang diunggah keliru dan kesalahan itu berasal dari dirinya.","Mengakui kesalahan, memperbaiki data, dan mencatat perbaikan sesuai prosedur","Diam karena belum ada warga yang menyadari","Menghapus data agar kesalahan tidak terlihat","Menyalahkan sistem tanpa memeriksa penyebabnya"],
+ ["Atasan meminta laporan dibuat seolah target tercapai padahal data lapangan menunjukkan sebaliknya.","Menyampaikan data sebenarnya beserta kendala dan usulan perbaikan","Mengubah angka agar laporan terlihat baik","Mengosongkan bagian yang tidak tercapai tanpa keterangan","Menyalin laporan periode sebelumnya"],
+ ["Pegawai mempunyai usaha keluarga yang ikut tender di instansinya.","Mengungkapkan benturan kepentingan dan tidak ikut menilai atau memutuskan tender itu","Tetap menilai asalkan merasa bisa objektif","Meminta keluarga mengganti nama usaha agar tidak diketahui","Ikut memutuskan tetapi tidak menandatangani berita acara"],
+ ["Seorang ASN melihat rekan memungut biaya di luar ketentuan dari warga.","Menegur sesuai kewenangan dan melaporkan melalui saluran resmi dengan bukti yang ada","Diam karena bukan urusannya","Ikut menerima bagian agar tidak dimusuhi","Menyebarkan tuduhan di media sosial tanpa verifikasi"],
+ ["Janji layanan kepada warga ternyata tidak dapat dipenuhi pada waktu yang disampaikan.","Segera memberi kabar jujur, menjelaskan sebabnya, dan menyampaikan jadwal pengganti yang pasti","Menghindar sampai warga berhenti bertanya","Menyalahkan warga karena terlalu sering menanyakan","Memberi janji baru yang juga belum tentu dapat dipenuhi"]
+];
+function twkIntegritas(rng){
+ const c=rng.pick(INTEGRITY),name=rng.pick(NAMES),place=rng.pick(PLACES);
+ return buildQ(rng,"TWK","Integritas dan netralitas ASN","Integritas",
+  name+" bertugas di "+place+". "+c[0]+"\nSikap yang paling tepat adalah …",c[1],c.slice(2).concat(["Menunda keputusan tanpa memberi kepastian kepada pihak terkait"]),
+  "Sikap itu menjaga kejujuran, netralitas, dan konsistensi antara aturan dan tindakan.",
+  "Pilih tindakan yang jujur, netral, dan tetap menyelesaikan tugas. Tolak pilihan yang melanggar aturan meski alasannya terdengar menolong.");
+}
+const NASIONALISME=[
+ ["Seorang kreator menemukan konten viral yang mengejek budaya daerah lain demi jumlah penonton.","Tidak ikut menyebarkan, membuat konten yang menghargai keberagaman, dan melaporkan konten yang melanggar aturan platform"],
+ ["Warga mengetahui bendera di lingkungannya rusak dan kusam menjelang peringatan hari besar nasional.","Menggantinya dengan bendera yang layak dan memasangnya secara hormat sesuai ketentuan"],
+ ["Siswa menemukan informasi sejarah yang bertentangan di media sosial.","Memeriksa sumber tepercaya, membandingkan bukti, dan tidak menyebarkan klaim yang belum terverifikasi"],
+ ["Pemuda daerah diminta menjadi relawan menyambut tamu dari berbagai provinsi.","Melayani dengan ramah sambil memperkenalkan budaya daerah tanpa merendahkan budaya tamu"],
+ ["Seorang pegawai menerima ajakan menyebarkan pesan kebencian terhadap kelompok tertentu.","Menolak ajakan itu dan mengingatkan pentingnya persatuan serta ketertiban bersama"],
+ ["Mahasiswa ingin meneladani perjuangan tokoh pendidikan pada masa lalu.","Menggunakan ilmunya untuk membantu masyarakat belajar dan membuka akses pendidikan bagi yang membutuhkan"]
+];
+function twkNasionalisme(rng){
+ const c=rng.pick(NASIONALISME),name=rng.pick(NAMES);
+ const distract=["Mengutamakan kepentingan kelompok sendiri selama tidak diketahui publik","Menunggu orang lain bertindak karena persoalan itu bukan tanggung jawab pribadi","Menyebarkan informasi tersebut agar semua orang ikut bereaksi","Menghindari semua kegiatan bersama yang melibatkan latar berbeda"];
+ return buildQ(rng,"TWK","Nasionalisme terapan","Nasionalisme",
+  name+" menghadapi keadaan berikut: "+c[0]+"\nSikap yang paling mencerminkan nasionalisme adalah …",c[1],distract,
+  "Sikap tersebut menempatkan persatuan, martabat bangsa, dan kepentingan bersama di atas kepentingan sempit.",
+  "Nasionalisme dalam soal kasus ditunjukkan lewat tindakan menjaga persatuan dan martabat bangsa, bukan sekadar slogan.");
+}
+const BELA=[
+ ["Banjir melanda kampung dan warga membutuhkan bantuan evakuasi serta dapur umum.","Ikut membantu sesuai kemampuan dan berkoordinasi dengan petugas serta relawan setempat"],
+ ["Beredar pesan berantai yang memprovokasi warga untuk menyerang kelompok lain.","Tidak meneruskan pesan, memeriksa kebenarannya, dan melaporkannya melalui saluran yang tepat"],
+ ["Sampah menumpuk di sungai dan mengancam kesehatan serta banjir.","Ikut membersihkan dan mengajak warga mengelola sampah dari sumbernya"],
+ ["Data pribadi warga bocor dan beredar di grup percakapan.","Tidak menyebarkan data, memberi tahu pengelola layanan, dan membantu warga mengamankan akunnya"],
+ ["Kebakaran kecil terjadi di lingkungan padat penduduk.","Menghubungi petugas, membantu evakuasi secara aman, dan tidak menghalangi akses pemadam"],
+ ["Warga diminta menjaga fasilitas umum yang baru dibangun.","Menggunakan fasilitas secara bertanggung jawab dan menegur perusakan dengan cara yang tertib"]
+];
+function twkBela(rng){
+ const c=rng.pick(BELA),name=rng.pick(NAMES);
+ return buildQ(rng,"TWK","Bela negara terapan","Bela negara",
+  name+" berada dalam situasi berikut: "+c[0]+"\nTindakan yang paling tepat sebagai wujud bela negara adalah …",c[1],
+  ["Menunggu perintah dari pihak yang paling berkuasa sebelum melakukan apa pun","Merekam kejadian untuk disebarkan tanpa membantu pihak yang terdampak","Mengutamakan keselamatan kelompok sendiri dan mengabaikan warga lain","Menyalahkan pemerintah tanpa ikut menjaga lingkungan bersama"],
+  "Bela negara dapat diwujudkan melalui tindakan nyata menjaga keselamatan, ketertiban, dan kepentingan bersama sesuai kemampuan.",
+  "Cari tindakan aktif, aman, dan terkoordinasi. Bela negara tidak selalu berarti angkat senjata.");
+}
+const NKRI_BHINNEKA=[
+ ["Pemerintah daerah ingin membuat kebijakan sesuai kebutuhan lokal tetapi tetap dalam kerangka negara kesatuan.","Menyusun kebijakan daerah berdasarkan kewenangan otonomi dan tidak bertentangan dengan peraturan yang lebih tinggi"],
+ ["Dua kelompok warga berbeda pendapat tentang penggunaan balai bersama untuk kegiatan budaya.","Memfasilitasi musyawarah, menyusun jadwal yang adil, dan menjaga agar tidak ada kelompok yang direndahkan"],
+ ["Warga pendatang dan warga lama berselisih karena kesalahpahaman bahasa.","Menghadirkan tokoh masyarakat untuk klarifikasi dan membangun kesepakatan yang saling menghormati"],
+ ["Sebuah daerah memiliki kekayaan budaya yang ingin diperkenalkan ke tingkat nasional.","Memperkenalkannya sebagai bagian dari kekayaan Indonesia tanpa mengklaim budaya daerah lain"],
+ ["Isu SARA mulai menyebar menjelang pemilihan kepala daerah.","Menolak provokasi, memeriksa informasi, dan mengajak warga menilai calon dari program serta rekam jejaknya"],
+ ["Pemerintah pusat dan daerah berbeda pandangan tentang prioritas pembangunan jalan.","Menyelesaikannya melalui koordinasi dan aturan kewenangan demi kepentingan masyarakat"]
+];
+function twkNkri(rng){
+ const c=rng.pick(NKRI_BHINNEKA),name=rng.pick(NAMES);
+ return buildQ(rng,"TWK","NKRI dan Bhinneka Tunggal Ika","Empat konsensus kebangsaan",
+  name+" menyaksikan keadaan berikut: "+c[0]+"\nSikap yang paling tepat adalah …",c[1],
+  ["Mengutamakan kelompok atau daerah sendiri tanpa mempertimbangkan kepentingan bersama","Melarang semua perbedaan pendapat agar keadaan terlihat tenang","Menyerahkan persoalan kepada massa yang paling keras suaranya","Mengabaikan aturan karena tujuan akhirnya dianggap baik"],
+  "Sikap itu menjaga keutuhan NKRI sekaligus menghormati keberagaman dalam bingkai Bhinneka Tunggal Ika.",
+  "Pilih jalan yang menjaga persatuan, menghormati perbedaan, dan tetap berada dalam aturan kewenangan.");
+}
+const BAHASA_TOPICS=[
+ ["perpustakaan keliling","Perpustakaan keliling mendatangi kampung-kampung yang jauh dari perpustakaan tetap. Koleksinya disesuaikan dengan kebutuhan anak dan orang dewasa. Jadwal kunjungannya diumumkan melalui sekolah dan balai desa.","Layanan perpustakaan keliling membantu warga yang jauh dari perpustakaan tetap memperoleh bahan bacaan."],
+ ["bank sampah","Bank sampah menerima plastik, kertas, dan logam dari warga. Sampah yang terkumpul ditimbang dan dicatat sebagai tabungan. Hasil penjualan sebagian digunakan untuk kegiatan lingkungan.","Bank sampah mengubah sampah warga menjadi tabungan sekaligus mendukung kegiatan lingkungan."],
+ ["posyandu","Posyandu memantau pertumbuhan balita setiap bulan. Kader mencatat berat dan tinggi anak, lalu memberi penyuluhan gizi kepada orang tua. Anak yang pertumbuhannya terhambat dirujuk ke puskesmas.","Posyandu memantau pertumbuhan balita dan menindaklanjuti anak yang membutuhkan rujukan."],
+ ["taman baca","Taman baca menyediakan buku cerita dan buku pelajaran untuk anak-anak kampung. Relawan mendampingi anak membaca setiap sore. Orang tua dapat meminjam buku untuk dibacakan di rumah.","Taman baca memberi akses bacaan dan pendampingan membaca bagi anak-anak kampung."],
+ ["sumur resapan","Sumur resapan menampung air hujan agar meresap ke tanah. Cara ini mengurangi genangan di permukaan. Air yang meresap juga membantu menjaga cadangan air tanah.","Sumur resapan mengurangi genangan dan membantu menjaga cadangan air tanah."],
+ ["kelas digital","Kelas digital mengajarkan warga menggunakan layanan publik melalui telepon genggam. Peserta berlatih membuat akun dan memeriksa jadwal layanan. Pendamping mengingatkan peserta agar tidak membagikan kata sandi.","Kelas digital melatih warga memakai layanan publik daring secara aman."]
+];
+function twkBahasa(rng){
+ const t=rng.pick(BAHASA_TOPICS),kind=rng.int(0,3);
+ if(kind===0)return buildQ(rng,"TWK","Bahasa Indonesia: ide pokok","Bahasa Indonesia",
+  "Bacalah paragraf berikut.\n"+t[1]+"\nIde pokok paragraf tersebut adalah …",t[2],
+  ["Kegiatan masyarakat selalu membutuhkan biaya besar.","Warga lebih menyukai kegiatan yang dilakukan pada sore hari.","Pemerintah harus mengambil alih seluruh kegiatan warga.","Setiap kampung mempunyai kebutuhan yang sama persis."],
+  "Seluruh kalimat penjelas mengarah pada gagasan utama tentang "+t[0]+".",
+  "Tanyakan: paragraf ini terutama membicarakan apa? Pilihan yang hanya menyebut satu rincian bukan ide pokok.");
+ if(kind===1)return buildQ(rng,"TWK","Bahasa Indonesia: simpulan","Bahasa Indonesia",
+  "Bacalah paragraf berikut.\n"+t[1]+"\nSimpulan yang paling tepat adalah …",t[2],
+  ["Kegiatan tersebut tidak memberi manfaat bagi warga.","Semua warga pasti mengikuti kegiatan tersebut.","Kegiatan tersebut hanya berguna bagi pengelolanya.","Manfaat kegiatan tersebut belum dapat diketahui sama sekali."],
+  "Simpulan harus merangkum isi paragraf tanpa menambah klaim mutlak yang tidak dinyatakan.",
+  "Tolak simpulan yang memakai kata mutlak seperti semua atau pasti bila paragraf tidak menyatakannya.");
+ if(kind===2){
+  const good=rng.pick(["Para siswa mengikuti upacara dengan tertib.","Warga membersihkan lingkungan setiap hari Minggu.","Petugas memeriksa berkas pemohon dengan teliti.","Anak-anak membaca buku di taman baca."]);
+  const bad=["Para siswa-siswa mengikuti upacara dengan tertib.","Warga membersihkan lingkungan setiap hari Minggu pagi-pagi sekali.","Petugas memeriksa berkas pemohon dengan sangat teliti sekali.","Anak-anak membaca buku-buku di taman baca.","Di dalam ruangan itu terdapat banyak kursi-kursi kosong."];
+  return buildQ(rng,"TWK","Bahasa Indonesia: kalimat efektif","Bahasa Indonesia",
+   "Kalimat yang paling efektif adalah …",good,rng.sample(bad,4),
+   "Kalimat itu tidak memakai pengulangan makna dan susunannya jelas.",
+   "Cari pengulangan yang mubazir, misalnya para + kata berulang atau sangat + sekali. Kalimat efektif membuang unsur itu.");
+ }
+ const words=[["cermat","teliti dan hati-hati"],["sigap","cepat dan tanggap bertindak"],["tertib","teratur dan patuh pada aturan"],["hemat","tidak boros dalam menggunakan sesuatu"],["jujur","lurus hati dan tidak berbohong"],["rukun","hidup damai dan tidak bertengkar"]];
+ const w=rng.pick(words),name=rng.pick(NAMES);
+ return buildQ(rng,"TWK","Bahasa Indonesia: makna kata","Bahasa Indonesia",
+  name+" bersikap "+w[0]+" ketika memeriksa kembali pekerjaannya sebelum diserahkan.\nMakna kata "+w[0]+" dalam kalimat tersebut adalah …",w[1],
+  rng.sample(words.filter(x=>x[0]!==w[0]),4).map(x=>x[1]),
+  "Dalam konteks memeriksa pekerjaan, "+w[0]+" berarti "+w[1]+".",
+  "Baca kata itu bersama tindakan di sekitarnya. Makna yang cocok dengan konteks adalah jawaban yang dicari.");
+}
+function twkUud(rng){
+ if(rng.chance(.55))return twkLembaga(rng);
+ const items=[
+  ["Hak warga negara untuk memperoleh pendidikan ditegaskan dalam UUD 1945. Sikap pemerintah daerah yang sesuai adalah …","Memperluas akses pendidikan yang layak bagi warga tanpa diskriminasi",["Membatasi pendidikan hanya bagi warga yang mampu membayar","Mengutamakan kelompok tertentu dalam penerimaan siswa","Menutup sekolah di daerah terpencil agar biaya berkurang","Menyerahkan seluruh pendidikan kepada pihak swasta tanpa pengawasan"]],
+  ["Pemerintah daerah memiliki kewenangan mengatur urusan pemerintahan menurut asas otonomi. Batas pentingnya adalah …","Kewenangan itu dilaksanakan dalam kerangka NKRI dan tidak bertentangan dengan peraturan yang lebih tinggi",["Daerah boleh membuat aturan yang bertentangan dengan UUD 1945","Daerah tidak perlu berkoordinasi dengan pemerintah pusat","Semua urusan negara dapat diambil alih pemerintah daerah","Peraturan daerah berlaku di seluruh Indonesia"]],
+  ["Warga menyampaikan kritik terhadap kebijakan publik melalui forum resmi. Sikap pejabat yang sesuai dengan semangat konstitusi adalah …","Mendengarkan kritik, menanggapinya dengan data, dan menjaga hak warga untuk berpendapat",["Melarang warga menyampaikan kritik","Menganggap semua kritik sebagai ancaman negara","Menjawab kritik dengan membuka data pribadi pengkritik","Mengabaikan forum karena pejabat merasa paling benar"]]
+ ];
+ const it=rng.pick(items);
+ return buildQ(rng,"TWK","UUD 1945 terapan","Empat konsensus kebangsaan",it[0],it[1],it[2],
+  "Pilihan itu sejalan dengan hak warga, pembagian kewenangan, dan kerangka negara kesatuan dalam UUD 1945.",
+  "Hubungkan kasusnya dengan hak warga atau batas kewenangan. Pilihan yang melanggar hak atau melampaui kewenangan harus disingkirkan.");
+}
+const TWK_SLOTS=[
+ ...Array(4).fill("nasionalisme"),...Array(5).fill("integritas"),...Array(4).fill("bela"),
+ ...Array(4).fill("pancasila"),...Array(4).fill("uud"),...Array(3).fill("nkri"),...Array(6).fill("bahasa")
+];
+function genTWK(rng,recent){
+ const used=new Set(),out=[];
+ for(const slot of rng.shuffle(TWK_SLOTS)){
+  let q=null;
+  for(let attempt=0;attempt<40;attempt++){
+   const cand=slot==="nasionalisme"?twkNasionalisme(rng):slot==="integritas"?twkIntegritas(rng):
+    slot==="bela"?twkBela(rng):slot==="pancasila"?twkSila(rng):slot==="uud"?twkUud(rng):
+    slot==="nkri"?twkNkri(rng):twkBahasa(rng);
+   const fp=fingerprint(cand);
+   if(!used.has(fp)&&!recent.has(fp)){q=cand;used.add(fp);break}
+   if(attempt===39&&!used.has(fp)){q=cand;used.add(fp)}
+  }
+  out.push(q);
+ }
+ return out;
+}
+
+/* ---------- TKP ---------- */
+const TKP_SCENARIOS={
+"Pelayanan publik":[
+ ["Antrean layanan memanjang dan beberapa warga mulai gelisah karena belum tahu perkiraan waktu tunggu.","Memeriksa penyebab antrean, memberi informasi waktu tunggu yang jujur, dan membuka jalur bantuan bagi warga rentan sesuai ketentuan"],
+ ["Seorang warga lanjut usia kesulitan mengisi formulir daring dan tidak membawa pendamping.","Mendampingi pengisian sampai selesai sambil menjaga kerahasiaan datanya dan menjelaskan langkah berikutnya"],
+ ["Berkas warga ternyata kurang satu dokumen, padahal ia datang dari tempat yang jauh.","Memeriksa seluruh berkas, menjelaskan kekurangan secara jelas, dan memberi pilihan penyelesaian yang sesuai aturan"],
+ ["Sistem layanan tiba-tiba lambat sehingga warga menunggu lebih lama dari biasanya.","Memberi tahu keadaan sebenarnya, mengatur antrean secara adil, dan menyiapkan layanan alternatif yang diizinkan prosedur"],
+ ["Warga marah karena merasa permintaannya tidak ditanggapi sejak minggu lalu.","Mendengarkan keluhannya, memeriksa status permintaannya, dan memberi tindak lanjut serta waktu kepastian"],
+ ["Seorang penyandang disabilitas kesulitan mencapai loket layanan yang tersedia.","Menawarkan bantuan yang menghormati kemandiriannya dan melayaninya di tempat yang dapat diakses"],
+ ["Informasi jadwal layanan di papan pengumuman berbeda dengan informasi di situs resmi.","Memverifikasi jadwal yang benar, memperbarui kedua sumber, dan mengumumkan koreksinya kepada warga"],
+ ["Berkas dua warga tertukar sehingga salah satu menerima dokumen yang bukan miliknya.","Menghentikan penyerahan, memeriksa ulang identitas dan berkas, lalu memperbaiki kesalahan dan meminta maaf"],
+ ["Warga meminta layanan dipercepat dengan imbalan di luar ketentuan.","Menolak imbalan secara sopan dan tetap melayani berdasarkan urutan serta ketentuan yang berlaku"],
+ ["Menjelang jam tutup masih ada warga yang sudah mengambil nomor antrean tetapi belum terlayani.","Memastikan warga yang sudah antre tetap dilayani atau diberi kepastian prioritas sesuai ketentuan"]
+],
+"Jejaring kerja":[
+ ["Unit lain belum mengirim data yang dibutuhkan tim Anda untuk menyelesaikan laporan bersama.","Menghubungi penanggung jawabnya, menjelaskan kebutuhan dan tenggat, serta menawarkan bantuan bila ada hambatan"],
+ ["Dua rekan berbeda pendapat tentang pembagian tugas dalam proyek bersama.","Memfasilitasi pembicaraan berdasarkan beban dan keahlian, lalu menyepakati pembagian yang jelas"],
+ ["Mitra kerja menyampaikan keberatan atas jadwal kegiatan yang sudah disusun.","Mendengarkan keberatannya, mencari penyesuaian yang tidak merugikan tujuan, dan mencatat kesepakatan baru"],
+ ["Anda menemukan kesalahan pada dokumen yang dibuat rekan satu tim.","Menyampaikan temuan itu secara pribadi dengan bukti dan membantu memperbaikinya sebelum diteruskan"],
+ ["Rapat lintas unit berjalan tanpa keputusan karena peserta membawa data yang berbeda.","Mengusulkan penyamaan sumber data, merangkum perbedaan, dan menetapkan tindak lanjut yang terukur"],
+ ["Rekan baru belum memahami alur kerja dan sering bertanya saat pekerjaan sedang padat.","Menjelaskan alur secara ringkas, memberi panduan tertulis, dan menemaninya pada tugas pertama"],
+ ["Unit Anda diminta membantu kegiatan unit lain padahal jadwal tim sedang penuh.","Menilai kapasitas tim, menyampaikan kesanggupan secara jujur, dan menawarkan bentuk bantuan yang realistis"],
+ ["Informasi penting dari pimpinan belum sampai kepada anggota tim yang sedang bertugas di lapangan.","Meneruskan informasi melalui saluran resmi dan memastikan setiap anggota memahaminya"],
+ ["Seorang rekan mengambil alih pembicaraan setiap kali tim berdiskusi.","Mengatur giliran bicara agar semua anggota dapat menyampaikan pendapat secara adil"],
+ ["Hasil kerja bersama mendapat kritik dari unit pengguna layanan.","Menampung kritik, memeriksa penyebabnya bersama tim, dan menyampaikan rencana perbaikan"]
+],
+"Sosial budaya":[
+ ["Warga dari latar budaya berbeda berselisih tentang penggunaan ruang bersama.","Memfasilitasi musyawarah yang adil dan menyusun kesepakatan penggunaan ruang secara bergiliran"],
+ ["Rekan kerja mengejek logat bicara pegawai baru di depan tim.","Menghentikan ejekan dengan sopan dan mengingatkan pentingnya menghormati perbedaan"],
+ ["Kegiatan kantor dijadwalkan bertepatan dengan hari ibadah sebagian pegawai.","Menyesuaikan jadwal atau memberi kesempatan beribadah tanpa mengurangi tanggung jawab pekerjaan"],
+ ["Warga pendatang kesulitan memahami penjelasan layanan karena perbedaan bahasa.","Menggunakan bahasa yang sederhana dan mencari bantuan penerjemah atau pendamping yang tepat"],
+ ["Beredar candaan yang merendahkan suku tertentu di grup percakapan kantor.","Tidak ikut menyebarkan, mengingatkan pengirimnya, dan mengajak grup menjaga percakapan yang hormat"],
+ ["Tradisi lokal warga berbeda dengan kebiasaan yang selama ini Anda kenal.","Mempelajari maksud tradisi itu dan menyesuaikan pelayanan selama tidak bertentangan dengan aturan"],
+ ["Seorang warga merasa diperlakukan berbeda karena latar belakangnya.","Mendengarkan pengaduannya, memeriksa proses layanan, dan memperbaiki perlakuan yang tidak adil"],
+ ["Tim harus menyusun acara yang dihadiri masyarakat dari berbagai agama dan budaya.","Merancang acara yang inklusif dan memastikan tidak ada kelompok yang direndahkan"],
+ ["Anak-anak dari dua kampung bertengkar karena saling mengejek asal daerah.","Menenangkan keadaan, mempertemukan pihak terkait, dan mengajak mereka berdamai dengan pendampingan orang dewasa"],
+ ["Warga menolak program lingkungan karena khawatir mengganggu kebiasaan setempat.","Mendengarkan kekhawatiran mereka dan menyesuaikan pendekatan program bersama tokoh masyarakat"]
+],
+"Adaptasi TIK":[
+ ["Instansi mulai memakai aplikasi layanan baru dan sebagian rekan kesulitan menggunakannya.","Mempelajari aplikasi itu, membuat panduan ringkas, dan mendampingi rekan sampai dapat menggunakannya"],
+ ["Anda menerima tautan mencurigakan yang meminta kata sandi akun kantor.","Tidak membuka tautan itu, melaporkannya kepada pengelola sistem, dan mengingatkan rekan agar berhati-hati"],
+ ["Data pekerjaan tersimpan hanya di satu komputer dan belum dicadangkan.","Mencadangkan data ke penyimpanan resmi dan memastikan salinannya dapat dibuka kembali"],
+ ["Warga kesulitan mengakses layanan daring karena petunjuknya membingungkan.","Menyederhanakan petunjuk, menyediakan contoh pengisian, dan tetap membuka bantuan tatap muka"],
+ ["Aplikasi kerja diperbarui dan tampilannya berubah menjelang tenggat laporan.","Mempelajari perubahan yang relevan, menguji fungsi utama, dan menyelesaikan laporan tanpa menunda"],
+ ["Rekan meminta Anda membagikan kata sandi akun layanan agar pekerjaannya lebih cepat.","Menolak membagikan kata sandi dan membantu mencarikan akses resmi sesuai kewenangan"],
+ ["Informasi hoaks tentang layanan instansi menyebar cepat di media sosial.","Memverifikasi informasi, menyiapkan klarifikasi resmi, dan menyebarkannya melalui saluran instansi"],
+ ["Anda menemukan cara digital yang dapat mempercepat pencatatan, tetapi belum diuji keamanannya.","Menguji cara itu pada data contoh, menilai risikonya, dan mengusulkannya melalui prosedur resmi"],
+ ["Komputer kerja menunjukkan tanda terinfeksi perangkat lunak berbahaya.","Memutus koneksi, tidak membuka berkas penting, dan melaporkannya kepada pengelola teknologi informasi"],
+ ["Rapat daring terganggu karena peserta tidak memahami cara berbagi dokumen.","Menyiapkan panduan singkat sebelum rapat dan membantu peserta yang kesulitan selama rapat berlangsung"]
+],
+"Profesionalisme":[
+ ["Tenggat dua pekerjaan penting jatuh pada hari yang sama dan keduanya belum selesai.","Menyusun prioritas berdasarkan dampak, mengomunikasikan keadaan kepada atasan, dan menyelesaikan keduanya secara terencana"],
+ ["Anda menyadari kesalahan hitung pada laporan yang sudah terkirim.","Segera melaporkan kesalahan, mengirim perbaikan, dan mencatat langkah pencegahan agar tidak terulang"],
+ ["Atasan memberi tugas baru yang belum pernah Anda kerjakan dan waktunya singkat.","Mempelajari ketentuan tugas, bertanya pada hal yang belum jelas, dan menyusun langkah penyelesaian"],
+ ["Rekan meminta Anda menandatangani dokumen yang belum Anda periksa.","Memeriksa dokumen terlebih dahulu dan hanya menandatangani setelah isinya benar"],
+ ["Pekerjaan Anda dikritik keras dalam rapat evaluasi.","Mendengarkan kritik, memeriksa buktinya, dan menyusun perbaikan tanpa bersikap defensif"],
+ ["Anda merasa lelah dan konsentrasi menurun menjelang akhir jam kerja.","Mengatur jeda singkat, memeriksa ulang pekerjaan penting, dan tidak mengambil keputusan tergesa-gesa"],
+ ["Data yang dibutuhkan untuk keputusan ternyata belum lengkap.","Menyampaikan keterbatasan data, mencari pelengkap yang sah, dan tidak membuat kesimpulan melebihi bukti"],
+ ["Seorang warga meminta Anda melanggar prosedur demi mempercepat urusannya.","Menjelaskan prosedur dengan sopan dan membantu melalui jalur resmi yang tersedia"],
+ ["Jadwal pelatihan yang Anda ikuti bertabrakan dengan tugas layanan penting.","Berkoordinasi untuk penyesuaian jadwal dan memastikan layanan tetap berjalan"],
+ ["Anda menemukan cara kerja lama yang boros waktu tetapi sudah menjadi kebiasaan tim.","Menguji cara yang lebih efisien dan mengusulkan perubahan berdasarkan hasil uji"]
+],
+"Anti radikalisme":[
+ ["Seseorang di lingkungan kerja menyebarkan ajakan membenci kelompok agama tertentu.","Menolak ajakan itu, mengingatkan pentingnya persatuan, dan melaporkannya bila mengandung ancaman"],
+ ["Beredar video yang mengajak warga melakukan kekerasan atas nama keyakinan.","Tidak menyebarkan video, melaporkan kontennya, dan mengajak warga memeriksa sumber resmi"],
+ ["Rekan kerja mulai mengisolasi diri dan mengungkapkan kekaguman pada kekerasan ekstrem.","Mendekatinya secara empatik, mengajak berdiskusi sehat, dan menyampaikan kekhawatiran melalui saluran yang tepat"],
+ ["Warga menolak bantuan dari petugas karena berbeda keyakinan dengan dirinya.","Tetap melayani secara adil dan menjelaskan bahwa layanan diberikan tanpa membedakan keyakinan"],
+ ["Poster berisi ujaran kebencian ditempel di fasilitas umum lingkungan Anda.","Melaporkan dan membantu menertibkan poster itu bersama pengelola fasilitas serta aparat setempat"],
+ ["Diskusi warga berubah menjadi saling menuduh berdasarkan identitas kelompok.","Menenangkan diskusi, mengembalikan pembicaraan pada persoalan, dan menolak generalisasi terhadap kelompok"],
+ ["Anak muda di lingkungan Anda diajak bergabung kelompok yang mengajarkan kekerasan.","Mengajaknya berdialog, melibatkan keluarga dan tokoh masyarakat, serta melaporkan ajakan yang berbahaya"],
+ ["Anda menerima pesan berantai yang menuduh kelompok tertentu merencanakan kejahatan tanpa bukti.","Tidak meneruskan pesan, memeriksa kebenarannya, dan mengingatkan pengirim tentang bahaya fitnah"],
+ ["Seorang pembicara menyebarkan pandangan bahwa kekerasan adalah jalan utama menyelesaikan perbedaan.","Menolak pandangan itu dan menyampaikan pentingnya dialog serta penegakan hukum"],
+ ["Fasilitas ibadah di lingkungan Anda dirusak orang tidak dikenal.","Membantu menjaga ketertiban, melaporkan kejadian, dan mendukung warga agar tidak terprovokasi"]
+]
+};
+const TKP_LOWER={
+4:["Menangani bagian yang paling mendesak terlebih dahulu, lalu menyelesaikan sisanya setelah mendapat arahan tambahan","Membantu semampunya dan menyampaikan bahwa tindak lanjut berikutnya menunggu keputusan atasan","Melakukan langkah awal yang aman, kemudian menunda penyelesaian sampai keadaan lebih jelas","Memberi penjelasan kepada pihak terkait dan menjadwalkan penyelesaian pada kesempatan berikutnya"],
+3:["Melaporkan persoalan itu kepada atasan dan menunggu petunjuk sebelum bertindak lebih jauh","Mencatat persoalan tersebut untuk dibahas pada pertemuan berikutnya","Meminta pihak terkait bersabar sambil menunggu arahan dari penanggung jawab","Meneruskan persoalan kepada unit lain karena merasa bukan tugas utama Anda"],
+2:["Menjelaskan bahwa Anda tidak dapat membantu banyak dan meminta pihak terkait mencari jalan sendiri","Menunda persoalan itu karena masih ada pekerjaan lain yang lebih Anda sukai","Memberi jawaban singkat tanpa memeriksa keadaan sebenarnya","Menghindari pihak terkait sampai persoalan itu mereda dengan sendirinya"],
+1:["Mengabaikan persoalan itu dan membiarkan pihak terkait menanggung akibatnya","Menyalahkan pihak terkait di depan orang lain agar Anda tidak disalahkan","Melanggar ketentuan yang berlaku demi jalan pintas yang menguntungkan diri sendiri","Ikut memperkeruh keadaan karena merasa kelompok Anda harus menang"]
+};
+const TKP_TAILS=[""," dengan tetap menjaga ketertiban layanan"," sambil mencatat hal-hal penting yang terjadi"," dan memastikan tidak ada pihak yang dirugikan"," sesuai kemampuan serta kewenangan yang dimiliki"," tanpa menunggu persoalan menjadi lebih besar"," dengan bahasa yang sopan dan mudah dipahami"];
+function tkpQuestion(rng,aspect,scenario){
+ const name=rng.pick(NAMES),place=rng.pick(PLACES);
+ const opts=[{text:scenario[1]+(rng.chance(.45)?rng.pick(TKP_TAILS.slice(1)):""),points:5}];
+ [4,3,2,1].forEach(p=>{
+  let text=rng.pick(TKP_LOWER[p]);
+  const tailP={4:.8,3:.55,2:.35,1:.25}[p];if(rng.chance(tailP))text+=rng.pick(TKP_TAILS.slice(1));if(p===4&&rng.chance(.25))text+=" dan menyampaikan perkembangan terakhir kepada pihak terkait";
+  opts.push({text,points:p});
+ });
+ const shuffled=rng.shuffle(opts);
+ return {id:"TKP-"+Math.floor(rng.next()*1e9).toString(36),section:"TKP",pattern:aspect,topic:aspect,
+  prompt:name+" bertugas di "+place+". "+scenario[0]+"\nTindakan yang paling tepat adalah …",options:shuffled,
+  keyIndex:shuffled.findIndex(o=>o.points===5),
+  explanation:"Tindakan poin tertinggi bersifat proaktif, menyelesaikan persoalan secara tuntas, dan tetap berada dalam kewenangan serta prosedur. Pilihan lain menunda, hanya melapor, membantu sebagian, atau justru merugikan.",
+  tip:"Nilai isi tindakannya: siapa yang bertindak paling tuntas, tetap sesuai aturan, dan tidak sekadar menunggu atau melapor? Itulah pilihan terkuat."};
+}
+const TKP_COUNTS={"Pelayanan publik":8,"Jejaring kerja":7,"Sosial budaya":7,"Adaptasi TIK":8,"Profesionalisme":8,"Anti radikalisme":7};
+function genTKP(rng,recent){
+ const out=[],used=new Set();
+ for(const aspect of Object.keys(TKP_COUNTS)){
+  const pool=rng.shuffle(TKP_SCENARIOS[aspect]);
+  let made=0,idx=0;
+  while(made<TKP_COUNTS[aspect]){
+   const scenario=pool[idx%pool.length];idx++;
+   let q=null;
+   for(let attempt=0;attempt<30;attempt++){
+    const cand=tkpQuestion(rng,aspect,scenario),fp=fingerprint(cand);
+    if(!used.has(fp)&&!recent.has(fp)){q=cand;used.add(fp);break}
+    if(attempt===29&&!used.has(fp)){q=cand;used.add(fp)}
+   }
+   out.push(q);made++;
+  }
+ }
+ return rng.shuffle(out);
+}
+
+/* ---------- TIU verbal ---------- */
+function tiuSilogisme(rng){
+ const kind=rng.int(0,3),names=rng.sample(NAMES,4);
+ if(kind===0){
+  const cats=[["pegawai","mengikuti pelatihan","disiplin"],["siswa","membaca buku","memiliki kartu perpustakaan"],["relawan","terdaftar","memiliki tanda pengenal"],["petani","mengikuti penyuluhan","memperoleh benih unggul"]];
+  const c=rng.pick(cats);
+  return buildQ(rng,"TIU","Silogisme","Verbal",
+   "Semua "+c[0]+" yang "+c[1]+" adalah "+c[2]+". "+names[0]+" adalah "+c[0]+" yang "+c[1]+".\nKesimpulan yang pasti benar adalah …",
+   names[0]+" adalah "+c[2]+".",
+   [names[0]+" bukan "+c[2]+".","Semua "+c[2]+" adalah "+c[0]+".","Sebagian "+c[0]+" tidak "+c[1]+".",names[0]+" mungkin "+c[2]+", mungkin juga tidak."],
+   "Karena semua "+c[0]+" yang "+c[1]+" termasuk "+c[2]+", dan "+names[0]+" memenuhi syarat itu, kesimpulannya pasti.",
+   "Ikuti rantai 'semua' tanpa membaliknya. 'Semua A adalah B' tidak berarti semua B adalah A.");
+ }
+ if(kind===1){
+  const sets=[["buku di rak ini","novel","buku sejarah"],["kendaraan di garasi","sepeda motor","mobil"],["buah di keranjang","mangga","apel"],["alat di kotak ini","obeng","tang"]];
+  const c=rng.pick(sets);
+  return buildQ(rng,"TIU","Silogisme kuantor","Verbal",
+   "Sebagian "+c[0]+" adalah "+c[1]+". Semua "+c[1]+" bukan "+c[2]+".\nKesimpulan yang pasti benar adalah …",
+   "Sebagian "+c[0]+" bukan "+c[2]+".",
+   ["Semua "+c[0]+" bukan "+c[2]+".","Sebagian "+c[0]+" adalah "+c[2]+".","Tidak ada "+c[0]+" yang "+c[1]+".","Semua "+c[2]+" adalah "+c[0]+"."],
+   "Bagian "+c[0]+" yang berupa "+c[1]+" pasti bukan "+c[2]+", sehingga sebagian "+c[0]+" bukan "+c[2]+".",
+   "Kata 'sebagian' hanya menjamin sebagian, jangan dinaikkan menjadi 'semua'.");
+ }
+ if(kind===2){
+  return buildQ(rng,"TIU","Silogisme negasi","Verbal",
+   "Jika hujan turun, jalanan menjadi basah. Pagi ini jalanan tidak basah.\nKesimpulan yang pasti benar adalah …",
+   "Hujan tidak turun pagi ini.",
+   ["Hujan turun tetapi sangat sebentar.","Jalanan akan basah siang ini.","Tidak ada awan di langit.","Hujan hanya turun di tempat lain."],
+   "Kontraposisinya: jika jalanan tidak basah, hujan tidak turun.",
+   "Bentuk 'jika P maka Q' setara dengan 'jika tidak Q maka tidak P'. Balik dan negasikan keduanya.");
+ }
+ const roles=[["dokter","perawat","pasien"],["guru","siswa","orang tua"],["petani","pedagang","pembeli"],["penulis","editor","pembaca"]];
+ const c=rng.pick(roles);
+ return buildQ(rng,"TIU","Silogisme relasi","Verbal",
+  names[0]+" adalah "+c[0]+". Semua "+c[0]+" bekerja sama dengan "+c[1]+". Sebagian "+c[1]+" melayani "+c[2]+".\nPernyataan yang pasti benar adalah …",
+  names[0]+" bekerja sama dengan "+c[1]+".",
+  [names[0]+" melayani "+c[2]+".","Semua "+c[1]+" melayani "+c[2]+".",names[0]+" adalah "+c[1]+".","Semua "+c[2]+" adalah "+c[0]+"."],
+  "Hanya hubungan "+names[0]+" dengan "+c[1]+" yang dijamin oleh premis. Kata 'sebagian' tidak menjamin hubungan berikutnya.",
+  "Tandai premis 'semua' dan 'sebagian'. Rantai hanya pasti bila mata rantainya dijamin penuh.");
+}
+function tiuInduktif(rng){
+ const kind=rng.int(0,3);
+ if(kind===0){
+  const data=[["kelas yang memulai pelajaran dengan kuis singkat","nilai rata-rata kuis mingguan","kelas yang tidak memulainya"],
+   ["kampung yang memasang lampu jalan","jumlah kecelakaan malam hari","kampung tanpa lampu jalan"],
+   ["toko yang membuka layanan pesan antar","jumlah pesanan harian","toko yang tidak membukanya"],
+   ["siswa yang membaca 20 menit setiap hari","skor pemahaman bacaan","siswa yang jarang membaca"]];
+  const d=rng.pick(data);
+  return buildQ(rng,"TIU","Penalaran induktif","Verbal",
+   "Data menunjukkan "+d[0]+" memiliki "+d[1]+" lebih baik daripada "+d[2]+".\nKesimpulan induktif yang paling hati-hati adalah …",
+   "Ada hubungan antara kedua hal itu, tetapi sebab-akibatnya masih perlu diuji lebih lanjut.",
+   ["Hal pertama pasti menjadi satu-satunya penyebab perbedaan itu.","Data tersebut membuktikan tidak ada faktor lain yang berpengaruh.","Perbedaan itu hanya kebetulan dan tidak layak diteliti.","Semua kelompok akan memperoleh hasil yang sama persis."],
+   "Data observasi menunjukkan hubungan, tetapi belum membuktikan sebab-akibat tunggal.",
+   "Korelasi belum tentu sebab-akibat. Pilih kesimpulan yang mengakui hubungan tanpa mengklaim kepastian berlebih.");
+ }
+ if(kind===1){
+  const claims=[["Membaca label gizi membantu konsumen memilih makanan yang lebih sehat.","Konsumen yang membaca label gizi lebih sering memilih produk rendah gula dibanding yang tidak membacanya."],
+   ["Latihan soal secara berkala meningkatkan ketepatan menjawab.","Peserta yang berlatih berkala menunjukkan kenaikan ketepatan dari minggu ke minggu."],
+   ["Pohon peneduh membuat halaman sekolah lebih sejuk.","Suhu halaman yang rindang terukur lebih rendah daripada halaman tanpa pohon pada jam yang sama."],
+   ["Pengingat jadwal mengurangi keterlambatan peserta.","Peserta yang menerima pengingat lebih jarang terlambat dibanding yang tidak menerimanya."]];
+  const c=rng.pick(claims);
+  return buildQ(rng,"TIU","Penalaran induktif: memperkuat","Verbal",
+   "Klaim: "+c[0]+"\nBukti yang paling memperkuat klaim tersebut adalah …",c[1],
+   ["Sebagian orang menyatakan klaim itu terasa masuk akal.","Klaim tersebut sudah lama dipercaya banyak orang.","Ada satu contoh yang hasilnya berbeda dari klaim itu.","Klaim itu disampaikan oleh orang yang terkenal."],
+   "Bukti perbandingan hasil yang terukur langsung mendukung klaim tersebut.",
+   "Bukti terkuat berupa data hasil yang relevan, bukan popularitas atau kesan pribadi.");
+ }
+ if(kind===2){
+  const claims=[["Semua siswa yang rajin pasti memperoleh nilai tertinggi.","Ada siswa rajin yang nilainya berada di tengah kelas."],
+   ["Produk yang paling mahal selalu paling awet.","Beberapa produk mahal rusak lebih cepat daripada produk yang lebih murah."],
+   ["Kota yang ramai selalu memiliki udara paling bersih.","Kota ramai tertentu memiliki tingkat polusi lebih tinggi daripada kota yang lebih sepi."],
+   ["Orang yang berbicara cepat selalu lebih cerdas.","Sebagian pembicara cepat kesulitan menjelaskan alasan pendapatnya."]];
+  const c=rng.pick(claims);
+  return buildQ(rng,"TIU","Penalaran induktif: melemahkan","Verbal",
+   "Klaim: "+c[0]+"\nPernyataan yang paling melemahkan klaim tersebut adalah …",c[1],
+   ["Klaim itu terdengar meyakinkan bagi banyak orang.","Belum semua orang mengetahui klaim tersebut.","Klaim itu pernah ditulis dalam sebuah buku.","Sebagian orang menyetujui klaim tersebut."],
+   "Satu contoh penyangkal cukup melemahkan klaim yang memakai kata 'semua' atau 'selalu'.",
+   "Untuk klaim mutlak, cari satu contoh yang berlawanan.");
+ }
+ const seq=[["Setiap kali perpustakaan membuka jam malam, kunjungan siswa meningkat.","Membuka jam malam berkaitan dengan meningkatnya kunjungan siswa."],
+  ["Setiap musim kemarau, sumur warga mulai mengering.","Musim kemarau berkaitan dengan mengeringnya sumur warga."],
+  ["Setiap kali harga cabai naik, pedagang mengurangi jumlah pembelian.","Kenaikan harga cabai berkaitan dengan berkurangnya pembelian pedagang."],
+  ["Setiap ada pelatihan komputer, jumlah warga yang memakai layanan daring bertambah.","Pelatihan komputer berkaitan dengan bertambahnya pengguna layanan daring."]];
+ const s=rng.pick(seq);
+ return buildQ(rng,"TIU","Penalaran induktif: pola","Verbal",
+  "Pengamatan berulang menunjukkan: "+s[0]+"\nGeneralisasi yang paling tepat adalah …",s[1],
+  ["Peristiwa itu tidak akan pernah berubah dalam keadaan apa pun.","Tidak ada faktor lain yang mungkin terlibat.","Pengamatan berulang tidak memberi petunjuk apa pun.","Hubungan itu berlaku untuk semua tempat dan waktu tanpa kecuali."],
+  "Pengamatan berulang mendukung generalisasi hubungan, tetapi tidak menjamin keberlakuan mutlak.",
+  "Generalisasi induktif harus sebatas bukti: nyatakan hubungan, hindari kata mutlak.");
+}
+function tiuAnalitis(rng){
+ const kind=rng.int(0,2),names=rng.sample(NAMES,6);
+ if(kind===0){
+  const order=rng.shuffle(names.slice(0,5));
+  return buildQ(rng,"TIU","Analitis urutan","Verbal",
+   "Lima orang antre. "+order[0]+" di depan "+order[1]+". "+order[1]+" di depan "+order[2]+". "+order[2]+" di depan "+order[3]+". "+order[3]+" di depan "+order[4]+".\nSiapa yang berada di urutan ketiga?",
+   order[2],order.filter(x=>x!==order[2]),
+   "Urutan lengkapnya adalah "+order.join(", ")+", sehingga urutan ketiga adalah "+order[2]+".",
+   "Susun rantai 'di depan' menjadi satu barisan, lalu hitung posisinya.");
+ }
+ if(kind===1){
+  const order=rng.shuffle(names.slice(0,5));
+  return buildQ(rng,"TIU","Analitis duduk melingkar","Verbal",
+   "Lima orang duduk mengelilingi meja bundar dengan urutan searah jarum jam: "+order.join(", ")+", lalu kembali ke "+order[0]+".\nSiapa yang duduk tepat di sebelah kanan "+order[1]+" bila semua menghadap ke tengah meja?",
+   order[0],order.filter(x=>x!==order[0]),
+   "Dalam urutan searah jarum jam, orang sebelum "+order[1]+" adalah "+order[0]+". Saat menghadap tengah, sisi kanan mengarah berlawanan jarum jam.",
+   "Gambar lingkaran kecil. Menghadap tengah membuat kanan berada pada arah berlawanan jarum jam.");
+ }
+ const days=["Senin","Selasa","Rabu","Kamis","Jumat"],acts=rng.sample(["rapat","pelatihan","kunjungan lapangan","penyusunan laporan","evaluasi"],5);
+ const pairs=days.map((d,i)=>acts[i]+" pada hari "+d);
+ const idx=rng.int(0,4);
+ return buildQ(rng,"TIU","Analitis jadwal","Verbal",
+  "Jadwal kegiatan: "+rng.shuffle(pairs).join("; ")+".\nKegiatan apa yang dilakukan pada hari "+days[idx]+"?",
+  acts[idx],acts.filter(x=>x!==acts[idx]),
+  "Berdasarkan jadwal, "+acts[idx]+" dilakukan pada hari "+days[idx]+".",
+  "Buat tabel hari–kegiatan, lalu baca baris yang ditanyakan.");
+}
+/* ---------- TIU numerik ---------- */
+function numQ(rng,pattern,prompt,answer,explanation,tip,html){
+ return buildQ(rng,"TIU",pattern,"Numerik",prompt,fmt(answer),numericOptions(rng,answer),explanation,tip,html?{html}:null);
+}
+function tiuBerhitung(rng){
+ const kind=rng.int(0,3);
+ if(kind===0){const a=rng.int(12,48),b=rng.int(3,9),c=rng.int(5,30);
+  return numQ(rng,"Berhitung",a+" × "+b+" − "+c+" = …",a*b-c,
+   "Kalikan dahulu: "+a+" × "+b+" = "+(a*b)+", lalu kurangi "+c+" menjadi "+(a*b-c)+".",
+   "Kerjakan perkalian sebelum pengurangan.");}
+ if(kind===1){const d=rng.pick([2,4,5,10,20,25,50]),base=rng.int(4,20)*d;
+  return numQ(rng,"Berhitung persen",d+"% dari "+base+" adalah …",base*d/100,
+   d+"% × "+base+" = "+(base*d/100)+".","Ubah persen menjadi pecahan sederhana, lalu kalikan.");}
+ if(kind===2){const a=rng.int(3,15),b=rng.int(2,12),c=rng.int(2,9);
+  return numQ(rng,"Berhitung pecahan","Hasil dari "+a+"/"+c+" + "+b+"/"+c+" adalah …",(a+b)/c,
+   "Penyebutnya sama, jumlahkan pembilang: ("+a+" + "+b+")/"+c+" = "+fmt((a+b)/c)+".",
+   "Penyebut sama: cukup jumlahkan pembilang.");}
+ const a=rng.int(15,90),b=rng.int(6,40);
+ return numQ(rng,"Berhitung campuran","Hasil dari ("+a+" + "+b+") ÷ 5 adalah …",(a+b)/5,
+  "Jumlahkan dalam kurung: "+(a+b)+", lalu bagi 5 menjadi "+fmt((a+b)/5)+".",
+  "Selesaikan tanda kurung terlebih dahulu.");
+}
+function tiuDeret(rng){
+ const kind=rng.int(0,3);
+ if(kind===0){const a=rng.int(2,15),d=rng.int(2,9),seq=[0,1,2,3,4].map(i=>a+i*d);
+  return numQ(rng,"Deret angka",seq.join(", ")+", …\nBilangan berikutnya adalah …",a+5*d,
+   "Selisihnya tetap "+d+", sehingga berikutnya "+(a+4*d)+" + "+d+" = "+(a+5*d)+".",
+   "Periksa selisih antarbilangan terlebih dahulu.");}
+ if(kind===1){const a=rng.int(1,6),seq=[a,a+2,a+6,a+12,a+20];
+  return numQ(rng,"Deret angka bertingkat",seq.join(", ")+", …\nBilangan berikutnya adalah …",a+30,
+   "Selisihnya 2, 4, 6, 8, lalu 10, sehingga berikutnya "+(a+20)+" + 10 = "+(a+30)+".",
+   "Bila selisih tidak tetap, periksa pola selisihnya.");}
+ if(kind===2){const a=rng.int(1,5),r=rng.pick([2,3]),seq=[a,a*r,a*r*r,a*r*r*r];
+  return numQ(rng,"Deret geometri",seq.join(", ")+", …\nBilangan berikutnya adalah …",a*Math.pow(r,4),
+   "Setiap bilangan dikali "+r+", sehingga berikutnya "+seq[3]+" × "+r+" = "+(a*Math.pow(r,4))+".",
+   "Periksa apakah tiap bilangan merupakan kelipatan tetap dari sebelumnya.");}
+ const start=rng.int(0,8),step=rng.int(2,4),seq=[0,1,2,3,4].map(i=>String.fromCharCode(65+start+i*step));
+ const ans=String.fromCharCode(65+start+5*step);
+ const opts=rng.shuffle([ans,...[-2,-1,1,2].map(d=>String.fromCharCode(ans.charCodeAt(0)+d))]);
+ return buildQ(rng,"TIU","Deret huruf","Numerik",seq.join(", ")+", …\nHuruf berikutnya adalah …",ans,opts.filter(x=>x!==ans),
+  "Posisi huruf bertambah "+step+" setiap langkah, sehingga huruf berikutnya adalah "+ans+".",
+  "Ubah huruf menjadi nomor urutnya, lalu cari pola selisihnya.");
+}
+function tiuPerbandingan(rng){
+ const kind=rng.int(0,2);
+ if(kind===0){const x=rng.int(4,30),y=x+rng.int(2,20);
+  return buildQ(rng,"TIU","Perbandingan kuantitatif dua data","Numerik",
+   "Diketahui X = "+x+" dan Y = "+y+".\nHubungan yang benar adalah …","X < Y",
+   ["X > Y","X = Y","Hubungan X dan Y tidak dapat ditentukan","X + Y = 0"],
+   "Karena "+x+" lebih kecil daripada "+y+", maka X < Y.",
+   "Sederhanakan kedua data sampai dapat dibandingkan langsung.");}
+ if(kind===1){const a=rng.int(2,12),b=rng.int(2,12),x=a*a,y=b*b;
+  const ans=x>y?"X > Y":x<y?"X < Y":"X = Y";
+  return buildQ(rng,"TIU","Perbandingan kuantitatif dua data","Numerik",
+   "X = "+a+"² dan Y = "+b+"².\nHubungan yang benar adalah …",ans,
+   ["X > Y","X < Y","X = Y","Hubungan X dan Y tidak dapat ditentukan","X dan Y sama-sama nol"].filter(v=>v!==ans),
+   "X = "+x+" dan Y = "+y+", sehingga "+ans+".",
+   "Hitung nilai kedua data, jangan membandingkan bentuk tulisannya.");}
+ const a=rng.int(3,15);
+ return buildQ(rng,"TIU","Perbandingan kuantitatif tiga data","Numerik",
+  "Diketahui a > "+a+" dan b < "+a+".\nHubungan antara a dan b adalah …","a > b",
+  ["a < b","a = b","Hubungan a dan b tidak dapat ditentukan","a + b = "+(2*a)],
+  "Karena a lebih besar dari "+a+" dan b lebih kecil dari "+a+", pasti a > b.",
+  "Gunakan data ketiga sebagai jembatan pembanding.");
+}
+function tiuCerita(rng){
+ const kind=rng.int(0,5),name=rng.pick(NAMES);
+ if(kind===0){const price=rng.int(4,20)*10000,disc=rng.pick([10,20,25,50]);
+  return numQ(rng,"Soal cerita persen","Harga sebuah tas Rp"+price.toLocaleString("id-ID")+". Tas itu didiskon "+disc+"%. Harga setelah diskon adalah … rupiah.",
+   price*(100-disc)/100,"Harga setelah diskon = "+(100-disc)+"% × Rp"+price.toLocaleString("id-ID")+" = Rp"+(price*(100-disc)/100).toLocaleString("id-ID")+".",
+   "Hitung persen yang dibayar, bukan hanya besar diskonnya.");}
+ if(kind===1){const v=rng.pick([30,40,50,60]),t=rng.pick([1.5,2,2.5,3]);
+  return numQ(rng,"Soal cerita kecepatan",name+" berkendara dengan kecepatan rata-rata "+v+" km/jam selama "+fmt(t)+" jam. Jarak yang ditempuh adalah … km.",
+   v*t,"Jarak = kecepatan × waktu = "+v+" × "+fmt(t)+" = "+fmt(v*t)+" km.",
+   "Jarak sama dengan kecepatan dikali waktu.");}
+ if(kind===2){const a=rng.int(4,12),b=rng.int(4,12),days=a*b/Math.gcd?0:0;
+  const lcm=a*b/gcd(a,b),together=lcm/(lcm/a+lcm/b);
+  return numQ(rng,"Soal cerita kerja bersama",name+" dapat menyelesaikan pekerjaan dalam "+a+" hari, sedangkan rekannya dalam "+b+" hari. Jika bekerja bersama, pekerjaan selesai dalam … hari.",
+   together,"Kecepatan bersama = 1/"+a+" + 1/"+b+" pekerjaan per hari, sehingga waktunya "+fmt(together)+" hari.",
+   "Jumlahkan kecepatan kerja per hari, bukan jumlah harinya.");}
+ if(kind===3){const workers=rng.int(4,12),days=rng.int(6,18),extra=rng.int(2,8);
+  const total=workers*days,newDays=total/(workers+extra);
+  return numQ(rng,"Soal cerita pekerja tambahan","Suatu pekerjaan selesai oleh "+workers+" pekerja dalam "+days+" hari. Jika ditambah "+extra+" pekerja dengan kemampuan sama, pekerjaan selesai dalam … hari.",
+   newDays,"Total beban = "+workers+" × "+days+" = "+total+" hari-pekerja. Dibagi "+(workers+extra)+" pekerja menjadi "+fmt(newDays)+" hari.",
+   "Perbandingan berbalik nilai: pekerja bertambah, waktu berkurang. Kalikan pekerja awal dengan harinya.");}
+ if(kind===4){const vals=[rng.int(60,95),rng.int(60,95),rng.int(60,95),rng.int(60,95)];
+  const avg=vals.reduce((s,v)=>s+v,0)/4;
+  return numQ(rng,"Soal cerita rata-rata","Nilai empat kali kuis "+name+" adalah "+vals.join(", ")+". Rata-rata nilainya adalah …",avg,
+   "Jumlah nilai = "+vals.reduce((s,v)=>s+v,0)+", dibagi 4 menjadi "+fmt(avg)+".",
+   "Rata-rata adalah jumlah seluruh data dibagi banyaknya data.");}
+ const labels=["Senin","Selasa","Rabu","Kamis"];let vals=labels.map(()=>rng.int(12,48));while(new Set(vals).size<4)vals=labels.map(()=>rng.int(12,48));
+ const maxI=vals.indexOf(Math.max(...vals));
+ const html="<table class='data'><tr><th>Hari</th><th>Pengunjung</th></tr>"+labels.map((l,i)=>"<tr><td>"+l+"</td><td>"+vals[i]+"</td></tr>").join("")+"</table>";
+ return buildQ(rng,"TIU","Analisis tabel","Numerik","Tabel berikut menunjukkan jumlah pengunjung perpustakaan.\nPada hari apa pengunjung terbanyak?",
+  labels[maxI],[...labels.filter((_,i)=>i!==maxI),"Semua hari sama banyak"],
+  "Jumlah terbesar adalah "+vals[maxI]+" pengunjung pada hari "+labels[maxI]+".",
+  "Pindai kolom angka untuk nilai terbesar, lalu baca label barisnya.",{html});
+}
+function gcd(a,b){while(b){const t=a%b;a=b;b=t}return a}
+
+/* ---------- TIU figural visual ---------- */
+function shapeSvg(spec,size){
+ size=size||72;const cx=36,cy=36;let inner="";
+ const fill=spec.fill?"#17212b":"#ffffff",stroke="#17212b";
+ const rot=spec.rot||0,scale=spec.scale||1;
+ let body="";
+ if(spec.shape==="circle")body=`<circle cx="${cx}" cy="${cy}" r="${20*scale}" fill="${fill}" stroke="${stroke}" stroke-width="3"/>`;
+ else if(spec.shape==="square")body=`<rect x="${cx-19*scale}" y="${cy-19*scale}" width="${38*scale}" height="${38*scale}" fill="${fill}" stroke="${stroke}" stroke-width="3"/>`;
+ else if(spec.shape==="triangle")body=`<polygon points="${cx},${cy-23*scale} ${cx-21*scale},${cy+18*scale} ${cx+21*scale},${cy+18*scale}" fill="${fill}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>`;
+ else if(spec.shape==="diamond")body=`<polygon points="${cx},${cy-24*scale} ${cx+20*scale},${cy} ${cx},${cy+24*scale} ${cx-20*scale},${cy}" fill="${fill}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>`;
+ else if(spec.shape==="arrow")body=`<polygon points="${cx},${cy-25*scale} ${cx+9*scale},${cy-8*scale} ${cx+4*scale},${cy-8*scale} ${cx+4*scale},${cy+23*scale} ${cx-4*scale},${cy+23*scale} ${cx-4*scale},${cy-8*scale} ${cx-9*scale},${cy-8*scale}" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ else if(spec.shape==="wheel"){
+  let spokes="";for(let i=0;i<4;i++){const a=i*Math.PI/4;spokes+=`<line x1="${cx-20*Math.cos(a)}" y1="${cy-20*Math.sin(a)}" x2="${cx+20*Math.cos(a)}" y2="${cy+20*Math.sin(a)}" stroke="${stroke}" stroke-width="3"/>`}
+  body=`<circle cx="${cx}" cy="${cy}" r="22" fill="#fff" stroke="${stroke}" stroke-width="3"/>${spokes}<circle cx="${cx}" cy="${cy-22}" r="5" fill="#c0392b"/>`;
+ }
+ else if(spec.shape==="dots"){
+  const n=spec.count||3;let dots="";
+  for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/Math.max(n,1);const rr=n===1?0:17;
+   dots+=`<circle cx="${cx+rr*Math.cos(a)}" cy="${cy+rr*Math.sin(a)}" r="6" fill="${spec.fill?"#17212b":"#fff"}" stroke="${stroke}" stroke-width="2.5"/>`}
+  body=dots;
+ }
+ else if(spec.shape==="half"){
+  body=`<circle cx="${cx}" cy="${cy}" r="21" fill="#fff" stroke="${stroke}" stroke-width="3"/><path d="M ${cx} ${cy-21} A 21 21 0 0 1 ${cx} ${cy+21} Z" fill="#17212b"/>`;
+ }
+ const mirror=spec.mirror?-1:1;
+ inner=`<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${mirror} 1) translate(${-cx} ${-cy})">${body}</g>`;
+ if(spec.dotAt!==undefined){const a=(spec.dotAt-90)*Math.PI/180;
+  inner+=`<circle cx="${cx+27*Math.cos(a)}" cy="${cy+27*Math.sin(a)}" r="4.5" fill="#c0392b"/>`}
+ return `<svg width="${size}" height="${size}" viewBox="0 0 72 72" role="img" aria-label="gambar">${inner}</svg>`;
+}
+function figRow(specs,questionMark){
+ return "<div class='fig'>"+specs.map(s=>"<span class='figbox'>"+shapeSvg(s)+"</span>").join("<span class='figarrow'>→</span>")+
+  (questionMark?"<span class='figarrow'>→</span><span class='figbox' style='width:82px;height:82px;font-size:30px;font-weight:800'>?</span>":"")+"</div>";
+}
+function figQ(rng,pattern,prompt,html,correctSpec,distractorSpecs,explanation,tip){
+ return buildQ(rng,"TIU",pattern,"Figural",prompt,"",
+  distractorSpecs.map(s=>({text:"",svg:shapeSvg(s)})),
+  explanation,tip,{html,correctSvg:shapeSvg(correctSpec)});
+}
+function tiuFigural(rng,kind){
+ const shapes=["arrow","triangle","diamond","half","wheel"];
+ if(kind==="serial-rotasi"){
+  const shape=rng.pick(shapes),start=rng.pick([0,45,90]),step=rng.pick([45,90,-45,-90]);
+  const specs=[0,1,2,3].map(i=>({shape,rot:start+i*step,fill:rng.chance(.3)}));
+  specs.forEach(s=>s.fill=specs[0].fill);
+  const correct={shape,rot:start+4*step,fill:specs[0].fill};
+  const distract=[45,-45,90,-90,180].filter(d=>d!==0).slice(0,4).map(d=>({shape,rot:correct.rot+d,fill:correct.fill}));
+  return figQ(rng,"Figural serial rotasi","Perhatikan deretan gambar berikut. Gambar selanjutnya adalah …",
+   figRow(specs,true),correct,distract,
+   "Gambar berputar "+Math.abs(step)+" derajat ke "+(step>0?"kanan":"kiri")+" pada setiap langkah.",
+   "Tandai satu titik acuan pada gambar, lalu ukur arah dan besar putarannya dari langkah ke langkah.");
+ }
+ if(kind==="serial-jumlah"){
+  const start=rng.int(1,3),step=rng.pick([1,1,2]),fill=rng.chance(.5);
+  const specs=[0,1,2,3].map(i=>({shape:"dots",count:start+i*step,fill}));
+  const correct={shape:"dots",count:start+4*step,fill};
+  const distract=[-2,-1,1,2].map(d=>({shape:"dots",count:Math.max(1,correct.count+d),fill:!fill&&d===1?fill:fill}));
+  return figQ(rng,"Figural serial jumlah","Perhatikan deretan gambar berikut. Gambar selanjutnya adalah …",
+   figRow(specs,true),correct,distract,
+   "Jumlah titik bertambah "+step+" pada setiap langkah, sehingga gambar berikutnya memiliki "+correct.count+" titik.",
+   "Hitung jumlah elemen pada tiap gambar dan cari selisih tetapnya.");
+ }
+ if(kind==="serial-dua-atribut"){
+  const shape=rng.pick(["triangle","diamond","square"]),start=rng.pick([0,45,90]);
+  const specs=[0,1,2,3].map(i=>({shape,rot:start+i*45,fill:i%2===1,dotAt:(i*90)%360}));
+  const correct={shape,rot:start+180,fill:false,dotAt:0};
+  const distract=[{shape,rot:start+180,fill:true,dotAt:0},{shape,rot:start+135,fill:false,dotAt:0},
+   {shape,rot:start+180,fill:false,dotAt:90},{shape,rot:start+225,fill:true,dotAt:270}];
+  return figQ(rng,"Figural serial dua atribut","Perhatikan deretan gambar berikut. Gambar selanjutnya adalah …",
+   figRow(specs,true),correct,distract,
+   "Bentuk berputar 45 derajat tiap langkah, arsiran bergantian, dan titik merah berpindah 90 derajat searah jarum jam.",
+   "Pisahkan atributnya: periksa putaran bentuk, arsiran, dan posisi titik satu per satu.");
+ }
+ if(kind==="analogi"){
+  const shape=rng.pick(["arrow","triangle","diamond","half"]),base=rng.pick([0,45,90]),turn=rng.pick([90,180,-90]);
+  const a={shape,rot:base,fill:false},b={shape,rot:base+turn,fill:true};
+  const cShape=rng.pick(["square","circle","triangle","diamond"].filter(s=>s!==shape));
+  const c={shape:cShape,rot:rng.pick([0,45]),fill:false};
+  const correct={shape:cShape,rot:c.rot+turn,fill:true};
+  const distract=[{shape:cShape,rot:c.rot-turn,fill:true},{shape:cShape,rot:c.rot+turn,fill:false},
+   {shape:cShape,rot:c.rot,fill:true},{shape:cShape,rot:c.rot+45,fill:true}];
+  const html="<div class='fig'><span class='figbox'>"+shapeSvg(a)+"</span><span class='figarrow'>:</span><span class='figbox'>"+shapeSvg(b)+
+   "</span><span class='figarrow'>::</span><span class='figbox'>"+shapeSvg(c)+"</span><span class='figarrow'>:</span><span class='figbox' style='width:82px;height:82px;font-size:30px;font-weight:800'>?</span></div>";
+  return figQ(rng,"Figural analogi gambar","Gambar pertama berubah menjadi gambar kedua dengan aturan tertentu. Terapkan aturan yang sama pada gambar ketiga.",
+   html,correct,distract,
+   "Aturannya adalah berputar "+Math.abs(turn)+" derajat ke "+(turn>0?"kanan":"kiri")+" dan menjadi berarsir penuh.",
+   "Tentukan perubahan dari gambar pertama ke kedua, lalu terapkan persis pada gambar ketiga.");
+ }
+ if(kind==="cermin"){
+  const shape=rng.pick(["arrow","half"]),rot=rng.pick([45,135]);
+  const a={shape,rot,fill:false};
+  const correct={shape,rot:-rot,fill:false,mirror:true};
+  const distract=[{shape,rot:rot+90,fill:false},{shape,rot:rot+180,fill:false},{shape,rot:rot,fill:false,dotAt:90},{shape,rot:-rot,fill:false,mirror:true,dotAt:90}];
+  const html="<div class='fig'><span class='figbox'>"+shapeSvg(a)+"</span><span class='figarrow'>→ cermin tegak →</span><span class='figbox' style='width:82px;height:82px;font-size:30px;font-weight:800'>?</span></div>";
+  return figQ(rng,"Figural cermin vs rotasi","Gambar berikut dicerminkan pada cermin tegak di sebelah kanannya. Hasil pencerminannya adalah …",
+   html,correct,distract,
+   "Pencerminan tegak membalik kiri-kanan tanpa mengubah atas-bawah, berbeda dari sekadar memutar gambar.",
+   "Bayangkan cermin tegak: sisi kiri dan kanan bertukar, atas dan bawah tetap.");
+ }
+ /* matriks */
+ const shape=rng.pick(["circle","square","triangle","diamond"]);
+ const cells=[];
+ for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+  if(r===2&&c===2)continue;
+  cells.push({shape,rot:(r*45+c*45)%360,fill:(r+c)%2===1,scale:.75+.15*c});
+ }
+ const correct={shape,rot:(2*45+2*45)%360,fill:false,scale:1.05};
+ const distract=[{shape,rot:correct.rot,fill:true,scale:1.05},{shape,rot:correct.rot-45,fill:false,scale:1.05},
+  {shape,rot:correct.rot,fill:false,scale:.75},{shape,rot:correct.rot+90,fill:true,scale:.9}];
+ let grid="<div style='display:grid;grid-template-columns:repeat(3,86px);gap:7px;margin:10px 0'>";
+ cells.forEach(s=>{grid+="<span class='figbox'>"+shapeSvg(s)+"</span>"});
+ grid+="<span class='figbox' style='width:82px;height:82px;font-size:30px;font-weight:800'>?</span></div>";
+ return figQ(rng,"Figural penalaran matriks","Perhatikan matriks gambar 3 × 3 berikut. Gambar yang tepat untuk kotak kosong adalah …",
+  grid,correct,distract,
+  "Dari kiri ke kanan gambar berputar 45 derajat dan membesar; arsiran bergantian mengikuti jumlah baris dan kolom.",
+  "Baca matriks per baris lalu per kolom. Pisahkan aturan putaran, ukuran, dan arsiran.");
+}
+const TIU_PLAN=[
+ ...Array(4).fill("silogisme"),...Array(4).fill("induktif"),...Array(3).fill("analitis"),
+ ...Array(3).fill("berhitung"),...Array(3).fill("deret"),...Array(3).fill("perbandingan"),...Array(5).fill("cerita"),
+ "fig-serial-rotasi","fig-serial-rotasi","fig-serial-jumlah","fig-serial-dua-atribut",
+ "fig-analogi","fig-analogi","fig-cermin","fig-matriks","fig-matriks","fig-matriks"
+];
+function genTIU(rng,recent){
+ const out=[],used=new Set();
+ for(const slot of rng.shuffle(TIU_PLAN)){
+  let q=null;
+  for(let attempt=0;attempt<40;attempt++){
+   const cand=slot==="silogisme"?tiuSilogisme(rng):slot==="induktif"?tiuInduktif(rng):
+    slot==="analitis"?tiuAnalitis(rng):slot==="berhitung"?tiuBerhitung(rng):
+    slot==="deret"?tiuDeret(rng):slot==="perbandingan"?tiuPerbandingan(rng):
+    slot==="cerita"?tiuCerita(rng):tiuFigural(rng,slot.slice(4));
+   const fp=fingerprint(cand);
+   if(!used.has(fp)&&!recent.has(fp)){q=cand;used.add(fp);break}
+   if(attempt===39&&!used.has(fp)){q=cand;used.add(fp)}
+  }
+  out.push(q);
+ }
+ return out;
+}
+function generateSession(mode,seed,recentList){
+ const rng=makeRng(seed),recent=new Set(recentList||[]);
+ let questions=[];
+ if(mode==="TWK")questions=genTWK(rng,recent);
+ else if(mode==="TIU")questions=genTIU(rng,recent);
+ else if(mode==="TKP")questions=genTKP(rng,recent);
+ else questions=[...genTWK(rng,recent),...genTIU(rng,recent),...genTKP(rng,recent)];
+ return questions;
+}
+const DISTRIBUTION={
+ TWK:{Nasionalisme:4,Integritas:5,"Bela negara":4,"Empat konsensus kebangsaan":11,"Bahasa Indonesia":6},
+ TIU:{Verbal:11,Numerik:14,Figural:10},
+ TKP:Object.assign({},TKP_COUNTS)
+};
+return {generateSession,fingerprint,DISTRIBUTION,shapeSvg};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=SKDCore;
+</script>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const LETTERS=["A","B","C","D","E"];
+const MODES={
+ TWK:{label:"TWK",desc:"30 soal · tanpa waktu · bantuan ?",timed:false},
+ TIU:{label:"TIU",desc:"35 soal · tanpa waktu · bantuan ?",timed:false},
+ TKP:{label:"TKP",desc:"45 soal · tanpa waktu · bantuan ?",timed:false},
+ SIMULASI:{label:"Simulasi",desc:"110 soal · tanpa waktu · bantuan ?",timed:false},
+ WAKTU:{label:"Simulasi Waktu",desc:"110 soal · 100 menit · tanpa bantuan",timed:true}
+};
+const THRESH={TWK:65,TIU:80,TKP:166};
+const LS_KEY="latihan-belajar-v4";
+let store=loadStore(),profile=null,mode=null,timerInt=null,warned10=false,warned5=false;
+function blankProfile(){return{sessions:{},history:[],recent:[],lastResult:null}}
+function loadStore(){
+ try{const s=JSON.parse(localStorage.getItem(LS_KEY));
+  if(s&&s.jacob&&s.istri)return s;}catch(e){}
+ return{jacob:blankProfile(),istri:blankProfile()};
+}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(store))}catch(e){}}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function profileName(){return profile==="jacob"?"Jacob":"Istri"}
+function session(){return store[profile].sessions[mode]}
+function renderProfiles(){
+ clearInterval(timerInt);profile=null;mode=null;
+ $("headerSub").textContent="Pilih profil";
+ $("app").innerHTML=`<section class="card"><h2 style="margin-top:0">Siapa yang belajar?</h2>
+ <div class="profiles">
+ <button class="choice" data-profile="jacob"><b>Jacob</b><span>Progres dan riwayat tersimpan terpisah.</span></button>
+ <button class="choice" data-profile="istri"><b>Istri</b><span>Progres dan riwayat tersimpan terpisah.</span></button>
+ </div></section>`;
+ document.querySelectorAll("[data-profile]").forEach(b=>b.onclick=()=>{profile=b.dataset.profile;renderMenu()});
+}
+function renderMenu(){
+ clearInterval(timerInt);mode=null;
+ $("headerSub").textContent="Profil "+profileName();
+ const p=store[profile];
+ const cards=Object.keys(MODES).map(m=>{
+  const s=p.sessions[m];
+  const status=s?`Lanjutkan · terjawab ${s.answers.filter(a=>a!==null).length}/${s.questions.length}`:MODES[m].desc;
+  return `<button class="choice" data-mode="${m}"><b>${MODES[m].label}</b><span>${status}</span></button>`;
+ }).join("");
+ const hist=p.history.length?`<h3 style="margin:24px 0 4px">Riwayat perkembangan</h3>
+ <table class="history"><tr><th>Tanggal</th><th>Mode</th><th>Nilai</th></tr>
+ ${p.history.slice(-10).reverse().map(h=>`<tr><td>${esc(h.date)}</td><td>${esc(MODES[h.mode].label)}</td><td>${esc(h.scoreText)}</td></tr>`).join("")}</table>`:"";
+ $("app").innerHTML=`<section class="card"><div class="topbar"><h2 style="margin:0">Pilih latihan</h2>
+ <button class="btn ghost" id="btnProfile">Ganti profil</button></div>
+ <div class="menu">${cards}</div>${hist}</section>`;
+ $("btnProfile").onclick=renderProfiles;
+ document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>startMode(b.dataset.mode,false));
+}
+function newSession(m){
+ const seed=(Date.now()^Math.floor(Math.random()*1e9))>>>0;
+ const questions=SKDCore.generateSession(m,seed,store[profile].recent);
+ const now=Date.now();
+ return{mode:m,seed,questions,answers:Array(questions.length).fill(null),
+  flags:Array(questions.length).fill(false),helped:Array(questions.length).fill(false),
+  current:0,startedAt:now,deadline:MODES[m].timed?now+100*60*1000:null};
+}
+function startMode(m,forceNew){
+ mode=m;
+ if(forceNew||!store[profile].sessions[m]){
+  store[profile].sessions[m]=newSession(m);save();
+ }
+ warned10=false;warned5=false;
+ renderQuestion();
+}
+function fmtTime(ms){
+ ms=Math.max(0,ms);const s=Math.ceil(ms/1000);
+ return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+}
+function renderQuestion(){
+ const s=session();if(!s){renderMenu();return}
+ const q=s.questions[s.current],answered=s.answers.filter(a=>a!==null).length;
+ $("headerSub").textContent=profileName()+" · "+MODES[mode].label;
+ const timerHtml=MODES[mode].timed?`<span class="timer" id="timer">${fmtTime(s.deadline-Date.now())}</span>`:"";
+ const options=q.options.map((o,i)=>`<button class="option ${s.answers[s.current]===i?"selected":""}" data-opt="${i}">
+  <span class="letter">${LETTERS[i]}</span><span class="${o.svg?"optfig":""}">${o.svg||esc(o.text)}</span></button>`).join("");
+ const grid=s.questions.map((qq,i)=>`<button class="num ${s.answers[i]!==null?"answered":""} ${s.flags[i]?"flagged":""} ${i===s.current?"current":""}" data-num="${i}">${i+1}${s.helped[i]?'<span class="dot">?</span>':""}</button>`).join("");
+ $("app").innerHTML=`<section class="card">
+ <div class="topbar"><span class="pill">${q.section}</span><span class="qmeta">Soal ${s.current+1} dari ${s.questions.length} · terjawab ${answered}</span>${timerHtml}</div>
+ <div class="progress"><div style="width:${answered/s.questions.length*100}%"></div></div>
+ <div><span class="pill">${esc(q.topic)}</span>${s.helped[s.current]?'<span class="pill helped">? pernah dibantu</span>':""}</div>
+ <div class="qtext">${esc(q.prompt)}</div>${q.html||""}
+ ${MODES[mode].timed?"":'<button class="btn purple" id="btnHelp" type="button">? Bantuan cara menjawab</button>'}
+ <div class="options" style="margin-top:14px">${options}</div>
+ <div class="nav">
+  <button class="btn ghost" id="btnPrev" ${s.current===0?"disabled":""}>← Sebelumnya</button>
+  <button class="btn ghost" id="btnFlag">${s.flags[s.current]?"★ Ragu-ragu":"☆ Tandai ragu"}</button>
+  <button class="btn ghost" id="btnMenu">Menu</button><span class="spacer"></span>
+  <button class="btn ghost" id="btnNext" ${s.current===s.questions.length-1?"disabled":""}>Berikutnya →</button>
+  <button class="btn" id="btnFinish">Selesai</button>
+ </div><div class="grid">${grid}</div></section>`;
+ document.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{
+  s.answers[s.current]=Number(b.dataset.opt);save();renderQuestion();
+ });
+ document.querySelectorAll("[data-num]").forEach(b=>b.onclick=()=>{s.current=Number(b.dataset.num);save();renderQuestion()});
+ $("btnPrev").onclick=()=>{if(s.current>0){s.current--;save();renderQuestion()}};
+ $("btnNext").onclick=()=>{if(s.current<s.questions.length-1){s.current++;save();renderQuestion()}};
+ $("btnFlag").onclick=()=>{s.flags[s.current]=!s.flags[s.current];save();renderQuestion()};
+ $("btnMenu").onclick=renderMenu;
+ $("btnFinish").onclick=askFinish;
+ const help=$("btnHelp");if(help)help.onclick=openHelp;
+ startTimer();
+}
+function startTimer(){
+ clearInterval(timerInt);
+ if(!MODES[mode]||!MODES[mode].timed)return;
+ const tick=()=>{
+  const s=session();if(!s)return;
+  const left=s.deadline-Date.now(),el=$("timer");
+  if(el){el.textContent=fmtTime(left);el.classList.toggle("warn",left<=10*60*1000)}
+  if(left<=10*60*1000&&left>5*60*1000&&!warned10){warned10=true;alert("Waktu tersisa 10 menit.")}
+  if(left<=5*60*1000&&left>0&&!warned5){warned5=true;alert("Waktu tersisa 5 menit.")}
+  if(left<=0){clearInterval(timerInt);finishSession(true)}
+ };
+ timerInt=setInterval(tick,500);tick();
+}
+function openHelp(){
+ const s=session(),q=s.questions[s.current];
+ s.helped[s.current]=true;save();
+ $("helpSteps").innerHTML=`<p class="muted">${esc(q.tip)}</p>`;
+ $("helpAnswer").classList.add("hidden");$("helpAnswer").innerHTML="";
+ $("btnHelpReveal").classList.remove("hidden");
+ $("helpModal").classList.add("show");
+}
+function revealHelp(){
+ const s=session(),q=s.questions[s.current],key=q.options[q.keyIndex];
+ const keyText=key.svg?key.svg:esc(key.text);
+ let points="";
+ if(q.section==="TKP")points=`<br><span class="muted">Poin tiap opsi: ${q.options.map((o,i)=>LETTERS[i]+" = "+o.points).join(" · ")}</span>`;
+ $("helpAnswer").innerHTML=`<div class="helpans"><b>Jawaban ${q.section==="TKP"?"poin tertinggi":"benar"}: ${LETTERS[q.keyIndex]}.</b> ${keyText}${points}</div>
+ <div class="exp"><b>Pembahasan:</b> ${esc(q.explanation)}</div>`;
+ $("helpAnswer").classList.remove("hidden");
+ $("btnHelpReveal").classList.add("hidden");
+}
+function closeHelp(){$("helpModal").classList.remove("show");renderQuestion()}
+$("btnHelpReveal").onclick=revealHelp;
+$("btnCloseHelp").onclick=closeHelp;
+$("btnHelpTry").onclick=closeHelp;
+$("helpModal").addEventListener("click",e=>{if(e.target===$("helpModal"))closeHelp()});
+function askFinish(){
+ const s=session(),blank=s.answers.filter(a=>a===null).length,
+  flagged=s.flags.filter(Boolean).length,helped=s.helped.filter(Boolean).length;
+ $("finishInfo").textContent=`Terjawab ${s.questions.length-blank} dari ${s.questions.length} soal. Kosong ${blank}, ditandai ragu ${flagged}`+
+  (MODES[mode].timed?".":`, memakai bantuan ? pada ${helped} soal.`);
+ $("finishModal").classList.add("show");
+}
+$("btnFinishNo").onclick=()=>$("finishModal").classList.remove("show");
+$("btnFinishYes").onclick=()=>{$("finishModal").classList.remove("show");finishSession(false)};
+function scoreSession(s){
+ const scores={};
+ s.questions.forEach((q,i)=>{
+  if(!scores[q.section])scores[q.section]=0;
+  const a=s.answers[i];
+  if(a===null)return;
+  scores[q.section]+=q.section==="TKP"?q.options[a].points:(a===q.keyIndex?5:0);
+ });
+ return scores;
+}
+function finishSession(auto){
+ clearInterval(timerInt);
+ const s=session();if(!s)return;
+ const scores=scoreSession(s);
+ const scoreText=Object.keys(scores).map(k=>k+" "+scores[k]).join(" · ");
+ const result={mode,date:new Date().toLocaleString("id-ID"),scores,scoreText,
+  questions:s.questions,answers:s.answers,helped:s.helped,auto:!!auto};
+ const p=store[profile];
+ p.history.push({date:result.date,mode,scoreText});
+ p.lastResult=result;
+ const fps=s.questions.map(q=>SKDCore.fingerprint(q));
+ p.recent=[...new Set([...fps,...p.recent])].slice(0,600);
+ delete p.sessions[mode];
+ save();
+ renderResult(result);
+}
+function optionLabel(q,i){
+ if(i===null||i===undefined)return"(kosong)";
+ const o=q.options[i];
+ return LETTERS[i]+". "+(o.svg?o.svg:esc(o.text));
+}
+function renderResult(r){
+ $("headerSub").textContent=profileName()+" · Hasil "+MODES[r.mode].label;
+ const scoreCards=Object.keys(r.scores).map(sec=>{
+  const pass=r.scores[sec]>=THRESH[sec];
+  return `<div class="score"><span class="muted">${sec} · ambang ${THRESH[sec]}</span><b>${r.scores[sec]}</b>
+  <span class="${pass?"pass":"fail"}">${pass?"Melewati ambang":"Belum melewati ambang"}</span></div>`;
+ }).join("");
+ const reviews=[];
+ r.questions.forEach((q,i)=>{
+  const a=r.answers[i],pts=a===null?0:q.options[a].points;
+  const wrong=q.section==="TKP"?pts<5:a!==q.keyIndex;
+  if(!wrong)return;
+  reviews.push(`<article class="review"><h3>${i+1}. ${q.section} · ${esc(q.topic)}${r.helped[i]?' <span class="pill helped">? dibantu</span>':""}</h3>
+  <div>${esc(q.prompt)}</div>${q.html||""}
+  <div class="wrong">Jawabanmu: ${optionLabel(q,a)}${q.section==="TKP"&&a!==null?" (poin "+pts+")":""}</div>
+  <div class="right">Jawaban ${q.section==="TKP"?"poin tertinggi":"benar"}: ${optionLabel(q,q.keyIndex)}</div>
+  <div><b>Pembahasan:</b> ${esc(q.explanation)}</div>
+  <div><b>Cara tercepat:</b> ${esc(q.tip)}</div></article>`);
+ });
+ const p=store[profile];
+ const hist=`<h3>Riwayat perkembangan</h3><table class="history"><tr><th>Tanggal</th><th>Mode</th><th>Nilai</th></tr>
+ ${p.history.slice(-10).reverse().map(h=>`<tr><td>${esc(h.date)}</td><td>${esc(MODES[h.mode].label)}</td><td>${esc(h.scoreText)}</td></tr>`).join("")}</table>`;
+ $("app").innerHTML=`<section class="card"><h2 style="margin-top:0">Hasil ${MODES[r.mode].label}</h2>
+ ${r.auto?'<p class="muted">Waktu habis, sesi diselesaikan otomatis.</p>':""}
+ <div class="scores">${scoreCards}</div>
+ <div class="nav"><button class="btn" id="btnNew">Sesi baru, soal berubah</button>
+ <button class="btn ghost" id="btnMenu2">Kembali ke menu</button></div>
+ <h3 style="margin-top:26px">Review jawaban salah / kurang optimal (${reviews.length})</h3>
+ ${reviews.length?reviews.join(""):'<p class="muted">Tidak ada jawaban salah atau kurang optimal pada sesi ini.</p>'}
+ ${hist}</section>`;
+ $("btnNew").onclick=()=>startMode(r.mode,true);
+ $("btnMenu2").onclick=renderMenu;
+ window.scrollTo(0,0);
+}
+document.addEventListener("keydown",e=>{
+ if(!profile||!mode||!session())return;
+ if($("helpModal").classList.contains("show")){if(e.key==="Escape")closeHelp();return}
+ const s=session(),k=e.key.toUpperCase();
+ if(LETTERS.includes(k)){s.answers[s.current]=LETTERS.indexOf(k);save();renderQuestion()}
+ else if(e.key==="ArrowRight"&&s.current<s.questions.length-1){s.current++;save();renderQuestion()}
+ else if(e.key==="ArrowLeft"&&s.current>0){s.current--;save();renderQuestion()}
+ else if(e.key==="?"&&!MODES[mode].timed)openHelp();
+});
+renderProfiles();
+</script>
+<script>
+(function(){
+  "use strict";
+  const PASSWORD_SALT = 'skd-jacob-istri-2026';
+  const PASSWORD_HASH = '8e85c7e95abcfb57';
+  const UNLOCK_KEY = 'simulasi-skd-unlocked-v1';
+  const gate = document.getElementById('passwordGate');
+  const form = document.getElementById('passwordForm');
+  const input = document.getElementById('passwordInput');
+  const error = document.getElementById('passwordError');
+  const remember = document.getElementById('rememberDevice');
+  const toggle = document.getElementById('btnTogglePassword');
+  const lockButton = document.getElementById('btnLock');
+  function unlock() {
+    document.body.classList.remove('locked');
+    gate.classList.add('hidden');
+    error.textContent = '';
+    input.value = '';
+  }
+  function lock() {
+    try { localStorage.removeItem(UNLOCK_KEY); sessionStorage.removeItem(UNLOCK_KEY); } catch(e) {}
+    document.body.classList.add('locked');
+    gate.classList.remove('hidden');
+    setTimeout(function(){ input.focus(); }, 50);
+  }
+  function simpleHash(text) {
+    let h1 = 0xdeadbeef ^ 0, h2 = 0x41c6ce57 ^ 0;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16).padStart(8,'0') + (h1 >>> 0).toString(16).padStart(8,'0');
+  }
+  let remembered = false;
+  try { remembered = localStorage.getItem(UNLOCK_KEY) === PASSWORD_HASH || sessionStorage.getItem(UNLOCK_KEY) === PASSWORD_HASH; } catch(e) {}
+  if (remembered) unlock();
+  else setTimeout(function(){ input.focus(); }, 50);
+  toggle.addEventListener('click', function() {
+    const showing = input.type === 'text';
+    input.type = showing ? 'password' : 'text';
+    toggle.textContent = showing ? 'Lihat' : 'Sembunyi';
+    input.focus();
+  });
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const button = document.getElementById('btnUnlock');
+    button.disabled = true;
+    button.textContent = 'Memeriksa…';
+    const hash = simpleHash(PASSWORD_SALT + ':' + input.value);
+    if (hash === PASSWORD_HASH) {
+      try {
+        if (remember.checked) localStorage.setItem(UNLOCK_KEY, PASSWORD_HASH);
+        else sessionStorage.setItem(UNLOCK_KEY, PASSWORD_HASH);
+      } catch(e) {}
+      unlock();
+    } else {
+      error.textContent = 'Password salah. Coba lagi ya.';
+      input.select();
+    }
+    button.disabled = false;
+    button.textContent = 'Masuk';
+  });
+  lockButton.addEventListener('click', lock);
+})();
+</script>
+</body>
+</html>
