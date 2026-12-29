@@ -1,3 +1,0 @@
-# Latihan Belajar
-
-Latihan belajar.
